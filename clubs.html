@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clubs · District 315 A2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body class="font-sans text-slate-700 antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-lion-600 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs lg:px-8">
+      <p class="font-semibold">Welcome to Lions District 315 A2</p>
+      <a href="login.html" class="font-bold hover:text-gold">Member login</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="nav" class="sticky top-0 z-50 border-b border-slate-200 bg-white transition-shadow duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+      <a href="index.html" class="flex items-center">
+        <img src="images/lions-clubs-bangladesh-district-315-a2.png" alt="Lions Clubs Bangladesh · District 315 A2" class="h-11 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-1 xl:flex">
+        <a href="index.html#home" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Home</a>
+        <a href="index.html#about" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">About</a>
+        <a href="index.html#leadership" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Leadership</a>
+        <a href="clubs.html" class="nav-link is-current rounded px-3.5 py-2 text-sm font-semibold">Clubs</a>
+        <a href="index.html#events" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Events</a>
+        <a href="index.html#projects" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Service Projects</a>
+        <a href="index.html#points" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Contest Points</a>
+        <a href="index.html#contact" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="btn-shine hidden rounded bg-coral px-5 py-2.5 text-sm font-bold text-white transition hover:bg-coral-600 sm:inline-flex">Member login</a>
+        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu" class="grid h-10 w-10 place-items-center rounded border border-slate-200 xl:hidden">
+          <svg class="h-5 w-5 text-lion-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 pb-5 xl:hidden">
+      <a href="index.html#about" class="block py-3 font-semibold text-slate-700">About</a>
+      <a href="index.html#leadership" class="block py-3 font-semibold text-slate-700">Leadership</a>
+      <a href="clubs.html" class="block py-3 font-semibold text-slate-700">Clubs</a>
+      <a href="index.html#events" class="block py-3 font-semibold text-slate-700">Events</a>
+      <a href="index.html#projects" class="block py-3 font-semibold text-slate-700">Service Projects</a>
+      <a href="index.html#points" class="block py-3 font-semibold text-slate-700">Contest Points</a>
+      <a href="login.html" class="mt-3 block rounded bg-coral px-4 py-3 text-center font-bold text-white">Member login</a>
+    </div>
+  </header>
+
+  <!-- PAGE HERO (photo, same scrim as the home hero) -->
+  <section class="relative isolate overflow-hidden bg-lion-900 py-24 text-white">
+    <img src="images/district-315-a2-featured.jpg" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <div class="scrim absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <nav class="reveal flex items-center gap-2 text-sm text-white/70"><a href="index.html" class="hover:text-white">Home</a><span>/</span><span class="text-white">Clubs</span></nav>
+      <p class="reveal mt-6 text-sm font-bold uppercase tracking-[.2em] text-gold" data-delay="60">Club directory</p>
+      <h1 class="reveal mt-3 text-5xl font-extrabold tracking-tight sm:text-6xl" data-delay="100">Find your club</h1>
+      <p class="reveal mt-4 max-w-2xl text-lg text-white/85" data-delay="180">Browse every club in the district by name or zone. Placeholder copy.</p>
+    </div>
+  </section>
+
+  <!-- SEARCH + ZONE FILTER (overlaps hero, glass-style card like the home search bar) -->
+  <section class="relative z-10 -mt-10 px-5 lg:px-8">
+    <div class="reveal mx-auto flex max-w-6xl flex-col gap-4 bg-white p-4 shadow-glow md:flex-row md:items-center">
+      <label class="flex flex-1 items-center gap-3 border border-slate-200 bg-mist px-4 py-3 text-ink">
+        <svg class="h-5 w-5 text-lion-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-4-4"/></svg>
+        <input id="club-search" type="search" placeholder="Search by club name" class="field w-full bg-transparent text-base font-medium placeholder:text-slate-400 focus:outline-none" />
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by zone">
+        <button data-zone-chip="all" aria-pressed="true" class="rounded border border-lion-600 bg-lion-600 px-5 py-2.5 text-sm font-bold text-white transition aria-[pressed=false]:border-slate-200 aria-[pressed=false]:bg-white aria-[pressed=false]:text-slate-700">All zones</button>
+        <button data-zone-chip="1" aria-pressed="false" class="rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition aria-[pressed=true]:border-lion-600 aria-[pressed=true]:bg-lion-600 aria-[pressed=true]:text-white">Zone 1</button>
+        <button data-zone-chip="2" aria-pressed="false" class="rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition aria-[pressed=true]:border-lion-600 aria-[pressed=true]:bg-lion-600 aria-[pressed=true]:text-white">Zone 2</button>
+        <button data-zone-chip="3" aria-pressed="false" class="rounded border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 transition aria-[pressed=true]:border-lion-600 aria-[pressed=true]:bg-lion-600 aria-[pressed=true]:text-white">Zone 3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PHOTO STRIP (same tile treatment as the home page) -->
+  <section class="bg-mist pt-16">
+    <div class="mx-auto grid max-w-7xl gap-0 md:grid-cols-3">
+      <a href="#" class="tile reveal relative block h-64 overflow-hidden bg-ink"><img src="images/blood-donation-donor.jpg" alt="5000 Points in Blood Donation" class="absolute inset-0 h-full w-full object-cover" /><span class="absolute bottom-4 left-4 bg-white px-3 py-1.5 text-xs font-bold text-lion-600">5000 Points in Blood Donation</span></a>
+      <a href="#" class="tile reveal relative block h-64 overflow-hidden bg-ink" data-delay="90"><img src="images/district-closing-ceremony.jpg" alt="October Service Closing Ceremony" class="absolute inset-0 h-full w-full object-cover" /><span class="absolute bottom-4 left-4 bg-white px-3 py-1.5 text-xs font-bold text-lion-600">October Service Closing Ceremony</span></a>
+      <a href="#" class="tile reveal relative block h-64 overflow-hidden bg-ink" data-delay="180"><img src="images/cabinet-meeting-boardroom.jpg" alt="2nd Cabinet Meeting" class="absolute inset-0 h-full w-full object-cover" /><span class="absolute bottom-4 left-4 bg-white px-3 py-1.5 text-xs font-bold text-lion-600">2nd Cabinet Meeting</span></a>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <main class="bg-mist py-16">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="flex items-center justify-between">
+        <p class="text-sm font-semibold text-slate-500">Showing <span id="club-count" class="font-extrabold text-ink">6</span> clubs</p>
+        <p class="hidden text-sm text-slate-500 sm:block">Sample data · names and zones are placeholders</p>
+      </div>
+
+      <div class="mt-6 grid gap-0 border-l border-t border-slate-200 bg-white sm:grid-cols-2 xl:grid-cols-3">
+        <article data-club="Club Name 01" data-zone="1" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-lion-600 to-ink"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-white text-lg font-extrabold text-lion-600">C1</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 01</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 1</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+
+        <article data-club="Club Name 02" data-zone="2" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white" data-delay="90">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-coral to-coral-600"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-white text-lg font-extrabold text-coral">C2</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 02</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 2</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+
+        <article data-club="Club Name 03" data-zone="1" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white" data-delay="180">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-gold to-gold-400"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-ink text-lg font-extrabold text-gold">C3</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 03</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 1</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+
+        <article data-club="Club Name 04" data-zone="3" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-ink to-lion-700"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-white text-lg font-extrabold text-ink">C4</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 04</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 3</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+
+        <article data-club="Club Name 05" data-zone="2" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white" data-delay="90">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-lion-400 to-lion-600"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-white text-lg font-extrabold text-lion-600">C5</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 05</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 2</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+
+        <article data-club="Club Name 06" data-zone="3" class="reveal card-lift group flex flex-col border-b border-r border-slate-200 bg-white" data-delay="180">
+          <div class="tile relative h-44 overflow-hidden bg-gradient-to-br from-silver to-ink"><span class="absolute bottom-4 left-5 grid h-14 w-14 place-items-center bg-white text-lg font-extrabold text-ink">C6</span></div>
+          <div class="p-6"><div class="flex items-center justify-between"><h3 class="text-xl font-extrabold text-ink">Club Name 06</h3><span class="bg-lion-50 px-2.5 py-1 text-xs font-bold text-lion-600">Zone 3</span></div>
+          <p class="mt-1 text-sm text-slate-500">Meets: placeholder · Est. 0000</p>
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-sm"><span class="font-semibold text-slate-600">Members <strong class="text-ink">00</strong></span><a href="#" class="font-bold text-lion-600">View club →</a></div></div>
+        </article>
+      </div>
+
+      <div id="club-empty" class="mx-auto mt-16 hidden max-w-md text-center">
+        <p class="text-lg font-bold text-ink">No clubs match that search.</p>
+        <p class="mt-2 text-sm text-slate-500">Try another name or clear the zone filter.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER (same four-column layout as the home page) -->
+  <footer class="bg-ink text-white/70">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <div class="inline-block bg-white p-3"><img src="images/lions-clubs-bangladesh-district-315-a2.png" alt="District 315 A2" class="h-9 w-auto" /></div>
+        <p class="mt-5 text-sm leading-relaxed">Lions Clubs International · Dhaka, Bangladesh.</p>
+      </div>
+      <div><p class="font-bold uppercase tracking-wider text-white">About</p><ul class="mt-4 space-y-2 text-sm"><li><a href="index.html#about" class="hover:text-gold">About the district</a></li><li><a href="index.html#leadership" class="hover:text-gold">Leadership</a></li></ul></div>
+      <div><p class="font-bold uppercase tracking-wider text-white">Explore</p><ul class="mt-4 space-y-2 text-sm"><li><a href="clubs.html" class="hover:text-gold">Clubs</a></li><li><a href="index.html#events" class="hover:text-gold">Events</a></li><li><a href="index.html#projects" class="hover:text-gold">Service projects</a></li><li><a href="index.html#points" class="hover:text-gold">Contest points</a></li></ul></div>
+      <div><p class="font-bold uppercase tracking-wider text-white">Members</p><ul class="mt-4 space-y-2 text-sm"><li><a href="login.html" class="hover:text-gold">Member login</a></li><li><a href="index.html#contact" class="hover:text-gold">Contact</a></li></ul></div>
+    </div>
+    <div class="border-t border-white/10 py-6 text-center text-xs">© District 315 A2</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

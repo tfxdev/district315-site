@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>District 315 A2 · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body class="font-sans text-slate-700 antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-lion-600 text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs lg:px-8">
+      <p class="font-semibold">Welcome to Lions District 315 A2</p>
+      <a href="login.html" class="font-bold hover:text-gold">Member login</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="nav" class="sticky top-0 z-50 border-b border-slate-200 bg-white transition-shadow duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 lg:px-8">
+      <a href="index.html" class="flex items-center">
+        <img src="images/lions-clubs-bangladesh-district-315-a2.png" alt="Lions Clubs Bangladesh · District 315 A2" class="h-11 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-1 xl:flex">
+        <a href="#home" class="nav-link rounded px-3.5 py-2 text-sm font-semibold is-current">Home</a>
+        <a href="#about" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">About</a>
+        <a href="#leadership" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Leadership</a>
+        <a href="clubs.html" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Clubs</a>
+        <a href="#events" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Events</a>
+        <a href="#projects" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Service Projects</a>
+        <a href="#points" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Contest Points</a>
+        <a href="#contact" class="nav-link rounded px-3.5 py-2 text-sm font-semibold">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="btn-shine hidden rounded bg-coral px-5 py-2.5 text-sm font-bold text-white transition hover:bg-coral-600 sm:inline-flex">Member login</a>
+        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu" class="grid h-10 w-10 place-items-center rounded border border-slate-200 xl:hidden">
+          <svg class="h-5 w-5 text-lion-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 pb-5 xl:hidden">
+      <a href="#about" class="block py-3 font-semibold text-slate-700">About</a>
+      <a href="#leadership" class="block py-3 font-semibold text-slate-700">Leadership</a>
+      <a href="clubs.html" class="block py-3 font-semibold text-slate-700">Clubs</a>
+      <a href="#events" class="block py-3 font-semibold text-slate-700">Events</a>
+      <a href="#projects" class="block py-3 font-semibold text-slate-700">Service Projects</a>
+      <a href="#points" class="block py-3 font-semibold text-slate-700">Contest Points</a>
+      <a href="login.html" class="mt-3 block rounded bg-coral px-4 py-3 text-center font-bold text-white">Member login</a>
+    </div>
+  </header>
+
+  <!-- HERO: three photo slides, one white card centred over each -->
+  <section id="home" data-slider class="relative isolate h-[560px] overflow-hidden bg-lion-900 md:h-[700px]">
+    <div class="slide is-active bg-lion-900">
+      <img style="object-fit:cover" src="images/district-315-a2-featured.jpg" alt="District 315 A2 featured" />
+      <div class="cap absolute inset-0 z-10 flex items-end justify-start px-5 pb-16 lg:px-16">
+        <div class="hero-card hero-card-left">
+          <span class="cap-item mx-auto block h-0.5 w-12 bg-coral" style="--d:120ms"></span>
+          <p class="cap-item mt-4 text-xs font-bold uppercase tracking-[.2em] text-coral" style="--d:220ms">Lions Clubs International · District 315 A2</p>
+          <h2 class="cap-item mt-2 text-3xl font-extrabold leading-tight text-lion-600 md:text-4xl" style="--d:320ms">Serving Dhaka with purpose</h2>
+          <p class="cap-item mt-3 text-sm text-slate-600 md:text-base" style="--d:420ms">Serving clubs and communities across District 315 A2, Bangladesh.</p>
+          <div class="cap-item mt-6 flex flex-wrap justify-center gap-3" style="--d:520ms">
+            <a href="#about" class="btn-shine rounded bg-lion-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-lion-700">About the district</a>
+            <a href="clubs.html" class="rounded border border-lion-600 px-5 py-2.5 text-sm font-bold text-lion-600 transition hover:bg-lion-600 hover:text-white">Find a club</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide bg-lion-900">
+      <img style="object-fit:cover" src="images/volunteers-packing-charity-aid-boxes.jpg" alt="Volunteers packing charity aid boxes" />
+      <div class="cap absolute inset-0 z-10 flex items-end justify-start px-5 pb-16 lg:px-16">
+        <div class="hero-card hero-card-left">
+          <span class="cap-item mx-auto block h-0.5 w-12 bg-coral" style="--d:120ms"></span>
+          <p class="cap-item mt-4 text-xs font-bold uppercase tracking-[.2em] text-coral" style="--d:220ms">Blood donation</p>
+          <h2 class="cap-item mt-2 text-3xl font-extrabold leading-tight text-lion-600 md:text-4xl" style="--d:320ms">5000 Points in Blood Donation</h2>
+          <p class="cap-item mt-3 text-sm text-slate-600 md:text-base" style="--d:420ms">Clubs across District 315 A2 took part in the blood donation drive.</p>
+          <div class="cap-item mt-6 flex justify-center" style="--d:520ms"><a href="https://district315a2.com/notice/13" target="_blank" rel="noopener" class="btn-shine rounded bg-lion-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-lion-700">Read more</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide bg-lion-900">
+      <img style="object-fit:cover;object-position:center 18%" src="images/district-governor.jpg" alt="District Governor" />
+      <div class="cap absolute inset-0 z-10 flex items-end justify-start px-5 pb-16 lg:px-16">
+        <div class="hero-card hero-card-left">
+          <span class="cap-item mx-auto block h-0.5 w-12 bg-coral" style="--d:120ms"></span>
+          <p class="cap-item mt-4 text-xs font-bold uppercase tracking-[.2em] text-coral" style="--d:220ms">Ceremony</p>
+          <h2 class="cap-item mt-2 text-3xl font-extrabold leading-tight text-lion-600 md:text-4xl" style="--d:320ms">October Service Closing Ceremony</h2>
+          <p class="cap-item mt-3 text-sm text-slate-600 md:text-base" style="--d:420ms">The October service year closed with a district ceremony.</p>
+          <div class="cap-item mt-6 flex justify-center" style="--d:520ms"><a href="https://district315a2.com/notice/14" target="_blank" rel="noopener" class="btn-shine rounded bg-lion-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-lion-700">Read more</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute inset-x-0 bottom-0 z-20 h-1 bg-white/15"><div data-progress class="h-full w-0 bg-gold"></div></div>
+    <div class="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full bg-ink/45 px-3 py-2">
+      <button data-dot aria-label="Slide 1" class="h-2 w-8 rounded-full bg-white/60 transition aria-[current=true]:bg-white"></button>
+      <button data-dot aria-label="Slide 2" class="h-2 w-8 rounded-full bg-white/60 transition aria-[current=true]:bg-white"></button>
+      <button data-dot aria-label="Slide 3" class="h-2 w-8 rounded-full bg-white/60 transition aria-[current=true]:bg-white"></button>
+    </div>
+  </section>
+
+  <!-- QUICK SEARCH BAR -->
+  <section class="bg-lion-50">
+    <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 px-5 py-4 text-sm md:flex-row md:justify-between lg:px-8">
+      <p class="font-bold text-lion-700">Find a club or event</p>
+      <form class="flex w-full max-w-md" onsubmit="event.preventDefault()">
+        <input type="search" placeholder="Search clubs, events, projects" class="field w-full rounded-l border border-r-0 border-slate-200 bg-white px-4 py-2.5 text-ink placeholder:text-slate-400" />
+        <button class="rounded-r bg-lion-600 px-5 font-bold text-white transition hover:bg-lion-700">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="page-flow">
+  <!-- DISTRICT GOVERNOR BIOGRAPHY -->
+  <section id="governor" class="tint tint-blue py-14 md:py-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:px-8">
+      <div class="reveal lg:col-span-5">
+        <div class="relative">
+          <div class="absolute -left-4 -top-4 hidden h-full w-full border-2 border-gold sm:block"></div>
+          <img src="images/district-governor.jpg" alt="District Governor" class="relative aspect-[4/5] w-full object-cover" style="object-position:center 20%" />
+        </div>
+      </div>
+      <div class="reveal lg:col-span-7" data-delay="120">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">District Governor</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">District Governor's Biography</h2>
+        <p class="mt-2 text-sm font-semibold text-slate-500">Mohsin Imam Chowdhury PMJF</p>
+        <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
+          <p>প্রিয় লায়ন বন্ধুরা,<br />আসসালামু আলাইকুম।</p>
+          <p>লায়নবাদের শক্ত ভিত গড়ে তোলায় এবং বাংলাদেশের প্রেক্ষাপটে এর বিস্তার ও উৎকর্ষ সাধনে যাঁরা অনন্য ভূমিকা রেখেছেন, তাঁদের মধ্যে লায়ন জেলা ৩১৫ এ২-এর প্রতিষ্ঠাতা গভর্নর লায়ন এ. আর. আতিক সাহেবের নাম স্মরণীয় হয়ে থাকবে।</p>
+        </div>
+        <a href="https://district315a2.com/district-governor" target="_blank" rel="noopener" class="btn-shine mt-8 inline-flex rounded bg-lion-600 px-7 py-3.5 font-bold text-white transition hover:bg-lion-700">Read the full biography</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2x2 TILE GRID (reference layout, district content) -->
+  <section class="tint tint-coral py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">What we do</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">Our work across the district</h2>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="#" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/district-315-a2-featured.jpg" alt="District 315 A2 featured" class="absolute inset-0 h-full w-full object-cover" style="object-position:center 40%" /></a>
+        <div class="reveal flex h-72 flex-col justify-center bg-lion-900 p-8 text-white lg:h-80" data-delay="0">
+          <svg class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M16 11a3 3 0 1 0 0-6M17.5 14.5c2 .6 3.3 2.3 3.5 5.5"/></svg>
+          <h3 class="mt-4 text-xl font-extrabold">Clubs</h3>
+          <p class="mt-2 text-sm text-white/75">Find and join a Lions club near you across the district.</p>
+          <a href="clubs.html" class="mt-5 inline-flex w-max items-center gap-2 text-sm font-bold text-gold hover:text-white">Learn more <span>→</span></a>
+        </div>
+        <a href="#" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/district-governor.jpg" alt="District Governor" class="absolute inset-0 h-full w-full object-cover" style="object-position:center 20%" /></a>
+        <div class="reveal flex h-72 flex-col justify-center bg-lion-900 p-8 text-white lg:h-80" data-delay="90">
+          <svg class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <h3 class="mt-4 text-xl font-extrabold">Events</h3>
+          <p class="mt-2 text-sm text-white/75">Meetings, ceremonies and service camps across the district.</p>
+          <a href="#events" class="mt-5 inline-flex w-max items-center gap-2 text-sm font-bold text-gold hover:text-white">Learn more <span>→</span></a>
+        </div>
+        <div class="reveal flex h-72 flex-col justify-center bg-lion-900 p-8 text-white lg:h-80" data-delay="0">
+          <svg class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <h3 class="mt-4 text-xl font-extrabold">Service projects</h3>
+          <p class="mt-2 text-sm text-white/75">Health, education and relief projects run by our clubs.</p>
+          <a href="#projects" class="mt-5 inline-flex w-max items-center gap-2 text-sm font-bold text-gold hover:text-white">Learn more <span>→</span></a>
+        </div>
+        <a href="#" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/blood-donation-donor.jpg" alt="5000 Points in Blood Donation" class="absolute inset-0 h-full w-full object-cover" style="object-position:center" /></a>
+        <div class="reveal flex h-72 flex-col justify-center bg-lion-900 p-8 text-white lg:h-80" data-delay="90">
+          <svg class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>
+          <h3 class="mt-4 text-xl font-extrabold">Contest points</h3>
+          <p class="mt-2 text-sm text-white/75">Record your club's service activity and track the points that count toward district contests.</p>
+          <a href="#points" class="mt-5 inline-flex w-max items-center gap-2 text-sm font-bold text-gold hover:text-white">Learn more <span>→</span></a>
+        </div>
+        <a href="#" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/district-closing-ceremony.jpg" alt="October Service Closing Ceremony" class="absolute inset-0 h-full w-full object-cover" style="object-position:center" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + STATS -->
+  <section id="about" class="tint tint-gold py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 text-center lg:px-8">
+      <div class="reveal">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">About the district</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">One district. Many clubs. One purpose.</h2>
+        <p class="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-slate-600">Lions serve. It’s that simple, and it has been since we first began in 1917. Our clubs are places where individuals join together to give their valuable time and effort to improving their communities, and the world.</p>
+        <a href="#leadership" class="mt-8 inline-flex rounded bg-lion-600 px-7 py-3.5 font-bold text-white transition hover:bg-lion-700">Meet the leadership</a>
+      </div>
+      <div class="mt-16 grid gap-10 md:grid-cols-3">
+        <div class="reveal" data-delay="0"><p class="text-5xl font-extrabold text-lion-600"><span data-count="134">0</span></p><p class="mt-2 font-bold text-ink">Clubs in the district</p><p class="text-sm text-slate-500">Club directory, District 315 A2</p></div>
+        <div class="reveal" data-delay="120"><p class="text-5xl font-extrabold text-lion-600"><span data-count="100">0</span>+</p><p class="mt-2 font-bold text-ink">Years of service</p><p class="text-sm text-slate-500">Lions serving since 1917</p></div>
+        <div class="reveal" data-delay="240"><p class="text-5xl font-extrabold text-lion-600">1.4M</p><p class="mt-2 font-bold text-ink">Lions worldwide</p><p class="text-sm text-slate-500">Global Lions International network</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR IMPACT -->
+  <section id="impact" class="tint tint-blue py-14 md:py-20 text-ink">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Our impact</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">What Lions achieve together</h2>
+      </div>
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="0">
+          <span class="text-5xl font-extrabold text-lion-600">01</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions donate 2 Million hours of community support each year</p>
+        </li>
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="90">
+          <span class="text-5xl font-extrabold text-lion-600">02</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions make our communities more liveable</p>
+        </li>
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="180">
+          <span class="text-5xl font-extrabold text-lion-600">03</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions invest millions of dollars into environmental projects</p>
+        </li>
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="0">
+          <span class="text-5xl font-extrabold text-lion-600">04</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions funded the development of a Cervical Cancer Vaccine</p>
+        </li>
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="90">
+          <span class="text-5xl font-extrabold text-lion-600">05</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions helped fund the Bionic Ear</p>
+        </li>
+        <li class="reveal card-lift border-t-4 border-gold bg-white p-6 shadow-soft sm:p-8" data-delay="180">
+          <span class="text-5xl font-extrabold text-lion-600">06</span>
+          <p class="mt-4 text-lg font-bold leading-snug text-ink">Lions invest 5 Million per year developing young leaders</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PHOTO + NEWS STRIP -->
+  <section id="events">
+    <div class="grid md:grid-cols-6">
+      <a href="#" class="tile reveal relative block h-72 overflow-hidden md:col-span-2 md:h-auto">
+        <img src="images/blood-donation-donor.jpg" alt="5000 Points in Blood Donation" class="absolute inset-0 h-full w-full object-cover" />
+      </a>
+      <div class="flex flex-col justify-center bg-lion-900 p-7 text-white sm:p-10 md:col-span-2">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-gold">Latest news</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-white">News &amp; events</h2>
+        <p class="mt-4 max-w-md text-white/75">Notices and events from the district office, as published on the district website.</p>
+        <a href="#" class="mt-6 font-bold text-gold hover:text-white">All news →</a>
+      </div>
+      <a href="#" class="tile reveal relative block h-72 overflow-hidden md:col-span-2 md:h-auto" data-delay="120">
+        <img src="images/district-closing-ceremony.jpg" alt="October Service Closing Ceremony" class="absolute inset-0 h-full w-full object-cover" />
+      </a>
+      <div class="flex flex-col justify-center bg-lion-900 p-7 text-white sm:p-10 md:col-span-2">
+        <ul class="divide-y divide-white/20">
+          <li class="reveal flex items-center justify-between gap-6 py-4"><a href="#" class="font-bold text-white hover:text-gold">5000 Points in Blood Donation</a><span class="shrink-0 text-sm text-white/65">3 October 2026</span></li>
+          <li class="reveal flex items-center justify-between gap-6 py-4" data-delay="90"><a href="#" class="font-bold text-white hover:text-gold">October Service Closing Ceremony</a><span class="shrink-0 text-sm text-white/65">7 October 2026</span></li>
+          <li class="reveal flex items-center justify-between gap-6 py-4" data-delay="180"><a href="#" class="font-bold text-white hover:text-gold">2nd Cabinet Meeting</a><span class="shrink-0 text-sm text-white/65">7 October 2026</span></li>
+        </ul>
+      </div>
+      <a href="#" class="tile reveal relative block h-72 overflow-hidden md:col-span-4 md:h-auto" data-delay="120">
+        <img src="images/cabinet-meeting-boardroom.jpg" alt="Cabinet meeting" class="absolute inset-0 h-full w-full object-cover" />
+      </a>
+    </div>
+  </section>
+
+  <!-- DISTRICT & CLUB EVENTS -->
+  <section class="tint tint-mix py-14 md:py-20">
+    <div class="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2 lg:px-8">
+      <div class="reveal bg-white p-7 shadow-soft sm:p-10">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Calendar</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-lion-700">District events</h2>
+        <p class="mt-4 text-slate-600">Events organised by the district office.</p>
+        <a href="https://district315a2.com/all-district-event" target="_blank" rel="noopener" class="mt-8 inline-flex font-bold text-lion-600 hover:text-lion-700">See all district events →</a>
+      </div>
+      <div class="reveal bg-white p-7 shadow-soft sm:p-10" data-delay="120">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Calendar</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-lion-700">Club events</h2>
+        <p class="mt-4 text-slate-600">Meetings, service days and projects run by Lions clubs across the district.</p>
+        <a href="https://district315a2.com/all-club-event" target="_blank" rel="noopener" class="mt-8 inline-flex font-bold text-lion-600 hover:text-lion-700">See all club events →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (horizontal, swipeable) -->
+  <section id="gallery" class="tint tint-gold py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Gallery</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">Moments from across the district</h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" aria-label="Previous photos" onclick="document.querySelector('[data-gallery]').scrollBy({left:-440,behavior:'smooth'})" class="grid h-12 w-12 place-items-center border border-slate-200 bg-white text-lion-600 transition hover:bg-lion-600 hover:text-white">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" aria-label="Next photos" onclick="document.querySelector('[data-gallery]').scrollBy({left:440,behavior:'smooth'})" class="grid h-12 w-12 place-items-center border border-slate-200 bg-white text-lion-600 transition hover:bg-lion-600 hover:text-white">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div data-gallery class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/gallery-volunteers-at-work.jpg" alt="Volunteers serving beside a wheelchair user" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 40%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">Community service</p>
+            <p class="mt-1 text-lg font-extrabold">Volunteers at work</p>
+          </figcaption>
+        </figure>
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/district-governor.jpg" alt="District Governor" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">District leadership</p>
+            <p class="mt-1 text-lg font-extrabold">Leading by example</p>
+          </figcaption>
+        </figure>
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/gallery-community-meal.jpg" alt="Volunteer serving soup" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 50%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">Service in action</p>
+            <p class="mt-1 text-lg font-extrabold">Serving the community</p>
+          </figcaption>
+        </figure>
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/gallery-tree-planting.jpg" alt="Hands planting a young tree" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 50%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">Environment</p>
+            <p class="mt-1 text-lg font-extrabold">Growing a greener future</p>
+          </figcaption>
+        </figure>
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/district-315-a2-featured.jpg" alt="District 315 A2 members at a district event" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 30%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">Our district</p>
+            <p class="mt-1 text-lg font-extrabold">Together as one district</p>
+          </figcaption>
+        </figure>
+        <figure class="group relative w-[80vw] shrink-0 snap-start overflow-hidden bg-ink sm:w-[46vw] lg:w-[26rem]">
+          <div class="brand-tint aspect-[4/5] overflow-hidden"><img src="images/gallery-donation-drive.jpg" alt="Donation sign beside a table of goods" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 50%" /></div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent p-6 pt-20 text-white">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-gold">Donations</p>
+            <p class="mt-1 text-lg font-extrabold">Giving back</p>
+          </figcaption>
+        </figure>
+      </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="leadership" class="tint tint-blue relative overflow-hidden py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Leadership</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">The district team</h2>
+        <p class="mt-3 text-slate-500">District 315 A2 leadership, as listed on the district website.</p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="0">
+          <div class="aspect-[4/3] overflow-hidden bg-lion-50 sm:aspect-[4/5]"><img src="images/team-member.jpg" alt="Mohsin Imam Chowdhury PMJF" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">District Governor</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Mohsin Imam Chowdhury PMJF</h3>
+          </div>
+        </article>
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="100">
+          <div class="aspect-[4/3] overflow-hidden bg-lion-50 sm:aspect-[4/5]"><img src="images/team-member-2.jpg" alt="Shankar Kumar Roy Mona MJF" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">Immediate Past District Governor</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Shankar Kumar Roy Mona MJF</h3>
+          </div>
+        </article>
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="200">
+          <div class="aspect-[4/3] overflow-hidden bg-lion-50 sm:aspect-[4/5]"><img src="images/team-member-3.jpg" alt="Emran Faruq Moin PMJF" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">1st Vice District Governor</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Emran Faruq Moin PMJF</h3>
+          </div>
+        </article>
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="0">
+          <div class="aspect-[4/3] overflow-hidden bg-lion-50 sm:aspect-[4/5]"><img src="images/team-member-4.jpg" alt="Kishwar Khan PMJF" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">2nd Vice District Governor</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Kishwar Khan PMJF</h3>
+          </div>
+        </article>
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="100">
+          <div class="aspect-[4/3] overflow-hidden bg-lion-50 sm:aspect-[4/5]"><img src="images/team-member-5.jpg" alt="Md. Enayet Ullah Shafique" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" style="object-position:center 20%" /></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">Cabinet Secretary</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Md. Enayet Ullah Shafique</h3>
+          </div>
+        </article>
+        <article class="reveal card-lift group bg-white shadow-soft" data-delay="200">
+          <div class="flex aspect-[4/3] items-center justify-center bg-lion-50 sm:aspect-[4/5]"><span class="text-6xl font-extrabold text-lion-600">KT</span></div>
+          <div class="border-t-4 border-gold p-6">
+            <p class="text-xs font-bold uppercase tracking-[.15em] text-coral">Cabinet Treasurer</p>
+            <h3 class="mt-2 text-xl font-extrabold leading-snug text-ink">Khadeza Benta Monir Tiasha</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CLUB: DHAKA DIPIKA -->
+  <section id="clubs" class="tint tint-coral py-14 md:py-20">
+    <div class="mx-auto max-w-7xl px-5 lg:px-8">
+      <div class="reveal text-center">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-coral">Featured club</p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">Lions Club of Dhaka Dipika</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-slate-600">One of the clubs in District 315 A2, listed in the district club directory under club number 64396. A Leo club of the same name is listed in the district Leo programme.</p>
+      </div>
+      <div class="mt-12 grid gap-0 border border-slate-200 md:grid-cols-3">
+        <div class="reveal p-8 text-center" data-delay="0"><p class="text-sm font-bold uppercase tracking-wider text-lion-600">Club number</p><p class="mt-3 text-3xl font-extrabold text-ink">64396</p><p class="mt-2 text-sm text-slate-500">District 315 A2 directory</p></div>
+        <div class="reveal border-y border-slate-200 p-8 text-center md:border-x md:border-y-0" data-delay="120"><p class="text-sm font-bold uppercase tracking-wider text-lion-600">Club programme</p><p class="mt-3 text-3xl font-extrabold text-ink">Leo club</p><p class="mt-2 text-sm text-slate-500">Leo Club of Dhaka Dipika</p></div>
+        <div class="reveal p-8 text-center" data-delay="240"><p class="text-sm font-bold uppercase tracking-wider text-lion-600">Club officers</p><p class="mt-3 text-3xl font-extrabold text-ink">To be confirmed</p><p class="mt-2 text-sm text-slate-500">Officer names are not yet published in the directory</p></div>
+      </div>
+      <div class="mt-10 text-center"><a href="clubs.html" class="inline-flex bg-lion-600 px-7 py-3.5 font-bold text-white transition hover:bg-lion-700">Browse all clubs</a></div>
+    </div>
+  </section>
+
+  <!-- FEATURE BAND (icons, dark blue) -->
+  <section id="projects" class="bg-lion-700 py-14 md:py-20 text-white">
+    <div class="mx-auto max-w-7xl px-5 text-center lg:px-8">
+      <div class="reveal">
+        <p class="text-sm font-bold uppercase tracking-[.2em] text-gold">Get involved</p>
+        <h2 class="mt-3 text-3xl font-extrabold md:text-4xl">Four ways to serve</h2>
+      </div>
+      <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal" data-delay="0"><div class="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-gold"><svg class="h-7 w-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/></svg></div><h3 class="mt-5 text-lg font-extrabold">Join a club</h3><p class="mt-2 text-sm text-white/75">Become a Lion and serve alongside your community.</p></div>
+        <div class="reveal" data-delay="90"><div class="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-gold"><svg class="h-7 w-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3 class="mt-5 text-lg font-extrabold">Volunteer</h3><p class="mt-2 text-sm text-white/75">Give your time to projects, camps and events led by local clubs.</p></div>
+        <div class="reveal" data-delay="180"><div class="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-gold"><svg class="h-7 w-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></div><h3 class="mt-5 text-lg font-extrabold" id="points">Contest points</h3><p class="mt-2 text-sm text-white/75">See how clubs earn and submit points for district contests.</p></div>
+        <div class="reveal" data-delay="270"><div class="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-gold"><svg class="h-7 w-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3 class="mt-5 text-lg font-extrabold">Reports</h3><p class="mt-2 text-sm text-white/75">Share your club's report so the district can track progress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="relative isolate overflow-hidden py-14 md:py-20 text-ink">
+    <img src="images/volunteers-packing-charity-aid-boxes.jpg" alt="Volunteers packing charity aid boxes" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[.45]" /><div class="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/30"></div>
+    <div class="reveal mx-auto max-w-4xl px-5 text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">Ready to serve with us?</h2>
+      <p class="mx-auto mt-4 max-w-xl text-slate-600">Join a Lions club, or support the district's service work through a donation.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a href="https://district315a2.com/join-us" target="_blank" rel="noopener" class="btn-shine rounded bg-coral px-8 py-4 font-bold text-white transition hover:bg-coral-600">Join us</a>
+        <a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="rounded bg-gold px-8 py-4 font-bold text-ink transition hover:bg-gold-400">Donate</a>
+        <a href="clubs.html" class="rounded border border-lion-600 px-8 py-4 font-bold text-lion-600 transition hover:bg-lion-600 hover:text-white">Find a club</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- FOOTER (reference layout: four columns) -->
+  <footer class="bg-ink text-white/70">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div>
+        <div class="inline-block rounded bg-white p-3"><img src="images/lions-clubs-bangladesh-district-315-a2.png" alt="District 315 A2" class="h-9 w-auto" /></div>
+        <p class="mt-5 text-sm leading-relaxed">Lions Clubs International · Dhaka, Bangladesh.</p>
+      </div>
+      <div><p class="font-bold uppercase tracking-wider text-white">About</p><ul class="mt-4 space-y-2 text-sm"><li><a href="#about" class="hover:text-gold">About the district</a></li><li><a href="#leadership" class="hover:text-gold">Leadership</a></li></ul></div>
+      <div><p class="font-bold uppercase tracking-wider text-white">Explore</p><ul class="mt-4 space-y-2 text-sm"><li><a href="clubs.html" class="hover:text-gold">Clubs</a></li><li><a href="#events" class="hover:text-gold">Events</a></li><li><a href="#projects" class="hover:text-gold">Service projects</a></li><li><a href="#points" class="hover:text-gold">Contest points</a></li></ul></div>
+      <div><p class="font-bold uppercase tracking-wider text-white">Members</p><ul class="mt-4 space-y-2 text-sm"><li><a href="login.html" class="hover:text-gold">Member login</a></li><li><a href="#contact" class="hover:text-gold">Contact</a></li></ul></div>
+    </div>
+    <div class="border-t border-white/10 py-6 text-center text-xs">© District 315 A2</div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

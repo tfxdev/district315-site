@@ -475,3 +475,8 @@ section.bg-white { outline: 0 !important; }
 .brand-gold .login-pop { display: block; width: 220px; grid-template-columns: none; }
 .brand-gold .dd-panel.login-pop { width: 220px !important; min-width: 0 !important; max-width: none !important; display: block !important; grid-template-columns: none !important; padding: 6px 0 !important; }
 .brand-gold .dd:hover > .dd-panel.login-pop, .brand-gold .dd:focus-within > .dd-panel.login-pop { display: block !important; }
+
+/* Mega menu: column dividers run the full height of the panel */
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { align-items: stretch !important; }
+.mega-panel .mega-main > div { align-self: stretch; }
+.mega-panel .mega-photo-wrap { align-self: stretch; }

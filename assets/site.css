@@ -447,3 +447,12 @@ section.bg-white { outline: 0 !important; }
 /* Lions International menu: link dots centred on their text line */
 .mega-panel .dd-link { align-items: center !important; }
 .mega-panel .dd-link .lk { margin-top: 0; }
+
+/* LION AI chatbot chip: icon badge + animated gradient pill */
+.ai-chip { gap: 6px; padding: 2px 12px 2px 2px; line-height: 1; background: linear-gradient(90deg, #0D2240, #7A2582, #00338D, #0D2240) !important; background-size: 300% 100%; animation: aiSweep 8s linear infinite; font-size: 12px; letter-spacing: .08em; }
+.ai-chip .ai-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: #FFCF06; color: #0D2240; flex-shrink: 0; }
+.ai-chip .ai-ico svg { width: 13px; height: 13px; color: #0D2240; animation: aiBob 2.8s ease-in-out infinite; transform: none; }
+.ai-chip .ai-txt { line-height: 1; font-size: 11px; }
+.ai-chip:hover { filter: brightness(1.12); }
+@keyframes aiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .ai-chip .ai-ico svg { animation: none; } }

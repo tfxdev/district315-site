@@ -461,3 +461,17 @@ section.bg-white { outline: 0 !important; }
 .menu-row .nav-link, .menu-row .dd-btn { font-size: 15px !important; padding-top: 15px !important; padding-bottom: 15px !important; }
 .menu-row .nav-link svg, .menu-row .dd-btn svg { width: 14px; height: 14px; }
 .menu-row .lk { width: 9px; height: 9px; }
+
+/* Member login dropdown in the top bar (yellow strip) */
+.brand-gold .dd-btn { color: #0D2240; font-size: 12px; font-weight: 700; padding: 4px 8px; }
+.brand-gold .dd-btn:hover, .brand-gold .dd:focus-within > .dd-btn { background: rgba(13,34,64,.08); }
+.brand-gold .dd-panel { left: auto; right: 0; }
+.brand-gold .login-pop { min-width: 230px; left: auto; right: 0; grid-template-columns: 1fr; }
+.brand-gold .login-pop .dd-cols { display: block; }
+.brand-gold .login-pop { min-width: 210px; padding: 6px 0; }
+.brand-gold .login-pop .dd-link { padding: 9px 16px; font-size: 13px; font-weight: 600; }
+.brand-gold .login-pop { min-width: 210px; padding: 6px 0; }
+.brand-gold .login-pop .dd-link { padding: 9px 16px; font-size: 13px; font-weight: 600; }
+.brand-gold .login-pop { display: block; width: 220px; grid-template-columns: none; }
+.brand-gold .dd-panel.login-pop { width: 220px !important; min-width: 0 !important; max-width: none !important; display: block !important; grid-template-columns: none !important; padding: 6px 0 !important; }
+.brand-gold .dd:hover > .dd-panel.login-pop, .brand-gold .dd:focus-within > .dd-panel.login-pop { display: block !important; }

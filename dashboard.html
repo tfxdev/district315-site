@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member dashboard · District 315 A2</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=38" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw-config.js"></script>
+</head>
+<body class="bg-mist font-sans text-slate-700 antialiased">
+  <header class="brand-gradient text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/district-315-a2-logo-white.png" alt="District 315 A2" class="h-12 w-auto" />
+      </a>
+      <div class="flex items-center gap-5 text-sm">
+        <span class="hidden text-white/80 sm:inline">Signed in as <span id="who" class="font-bold text-white">Club member</span></span>
+        <a href="login.html" class="border border-white/40 px-4 py-2 font-bold transition hover:bg-white/10">Sign out</a>
+      </div>
+    </div>
+  </header>
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[220px_1fr] lg:px-8">
+    <aside class="h-fit bg-white lg:sticky lg:top-6">
+      <p class="px-4 pt-4 text-xs font-bold uppercase tracking-wider text-slate-500">Member area</p>
+      <nav class="mt-2 pb-4"><a href="#overview" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Overview</a><a href="#events" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Upcoming events</a><a href="#tasks" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Tasks</a><a href="#news" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Announcements</a><a href="#resources" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Resources</a><a href="#profile" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Profile</a></nav>
+    </aside>
+
+    <main class="space-y-10">
+      <section id="overview">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-purple">Dashboard</p>
+        <h1 class="mt-2 text-3xl font-normal text-ink sm:text-5xl">Welcome back</h1>
+        <p class="mt-3 text-slate-600">Sample data for preview. Your club, dues and hours will appear here once member accounts are connected.</p>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-purple">Service hours</p><p class="mt-2 text-4xl font-black text-ink">24</p><p class="mt-1 text-sm text-slate-600">This Lion year (sample)</p></div>
+          <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-purple">Upcoming events</p><p class="mt-2 text-4xl font-black text-ink">3</p><p class="mt-1 text-sm text-slate-600">Next 30 days (sample)</p></div>
+          <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-purple">Dues</p><p class="mt-2 text-4xl font-black text-ink">Paid</p><p class="mt-1 text-sm text-slate-600">Membership year 2026–27 (sample)</p></div>
+          <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-purple">Projects</p><p class="mt-2 text-4xl font-black text-ink">2</p><p class="mt-1 text-sm text-slate-600">Joined this year (sample)</p></div>
+        </div>
+      </section>
+
+      <section id="events">
+        <div class="flex items-end justify-between">
+          <div><p class="text-xs font-bold uppercase tracking-[.2em] text-purple">Calendar</p><h2 class="mt-2 text-2xl font-normal text-ink">Upcoming events</h2></div>
+          <a href="district-calendar.html" class="text-sm font-bold text-lion-600 hover:text-purple">Full calendar &rarr;</a>
+        </div>
+        <div id="dash-events" class="mt-6 bg-white"></div>
+      </section>
+
+      <section id="tasks" class="grid gap-8 lg:grid-cols-2">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-purple">To do</p>
+          <h2 class="mt-2 text-2xl font-normal text-ink">Your tasks</h2>
+          <ul class="mt-6 bg-white px-5"><li class="flex items-start gap-3 border-b border-slate-200 py-4"><input type="checkbox" class="mt-1 h-4 w-4 accent-lion-600" /><div><p class="font-semibold text-ink">Renew membership dues</p><p class="text-sm text-slate-500">Due by 31 January 2027</p></div></li><li class="flex items-start gap-3 border-b border-slate-200 py-4"><input type="checkbox" class="mt-1 h-4 w-4 accent-lion-600" /><div><p class="font-semibold text-ink">Log service hours for November</p><p class="text-sm text-slate-500">Pending from your club secretary</p></div></li><li class="flex items-start gap-3 border-b border-slate-200 py-4"><input type="checkbox" class="mt-1 h-4 w-4 accent-lion-600" /><div><p class="font-semibold text-ink">Complete the leadership orientation</p><p class="text-sm text-slate-500">2 of 4 modules done</p></div></li></ul>
+        </div>
+        <div id="news">
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-purple">District news</p>
+          <h2 class="mt-2 text-2xl font-normal text-ink">Announcements</h2>
+          <div class="mt-6 space-y-4">
+            <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">Sample</p><p class="mt-2 font-bold text-ink">Dues reminder for the 2026–27 year</p><p class="mt-1 text-sm text-slate-600">Please renew your membership before the deadline to stay in good standing.</p></div>
+            <div class="border-t-4 border-gold bg-white p-6"><p class="text-xs font-bold uppercase tracking-wider text-slate-500">Sample</p><p class="mt-2 font-bold text-ink">Leo leadership training this January</p><p class="mt-1 text-sm text-slate-600">Club officers are invited to join the two-day training in Dhaka.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resources" class="grid gap-8 lg:grid-cols-2">
+        <div class="bg-white p-6">
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-purple">Library</p>
+          <h2 class="mt-2 text-2xl font-normal text-ink">Quick resources</h2>
+          <div class="mt-4"><a href="resources.html" class="block border-b border-slate-200 py-3 text-sm font-semibold text-lion-600 hover:text-purple">Club officer handbook &rarr;</a><a href="resources.html" class="block border-b border-slate-200 py-3 text-sm font-semibold text-lion-600 hover:text-purple">Meeting planning &rarr;</a><a href="resources.html" class="block border-b border-slate-200 py-3 text-sm font-semibold text-lion-600 hover:text-purple">Logos and emblems &rarr;</a><a href="lion-magazine.html" class="block border-b border-slate-200 py-3 text-sm font-semibold text-lion-600 hover:text-purple">LION Magazine &rarr;</a></div>
+        </div>
+        <div id="profile" class="bg-white p-6">
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-purple">Profile</p>
+          <h2 class="mt-2 text-2xl font-normal text-ink">Your details</h2>
+          <dl class="mt-4 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-slate-200 pb-2"><dt class="text-slate-500">Name</dt><dd class="font-semibold text-ink">Sample member</dd></div>
+            <div class="flex justify-between border-b border-slate-200 pb-2"><dt class="text-slate-500">Club</dt><dd class="font-semibold text-ink">Sample club (to be confirmed)</dd></div>
+            <div class="flex justify-between border-b border-slate-200 pb-2"><dt class="text-slate-500">Zone</dt><dd class="font-semibold text-ink">To be confirmed</dd></div>
+            <div class="flex justify-between pb-2"><dt class="text-slate-500">Member since</dt><dd class="font-semibold text-ink">To be confirmed</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assets/events.js"></script>
+  <script>
+  (() => {
+    const box = document.getElementById('dash-events');
+    const today = new Date(); today.setHours(0,0,0,0);
+    const parse = d => new Date(d + 'T00:00:00');
+    const upcoming = (window.DISTRICT_EVENTS || [])
+      .filter(e => parse(e.end || e.date) >= today)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 4);
+    if (!upcoming.length) { box.innerHTML = '<p class="border border-dashed border-slate-300 p-8 text-center text-sm text-slate-600">No upcoming events yet.</p>'; return; }
+    box.innerHTML = upcoming.map(e => {
+      const d = parse(e.date);
+      const mon = d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+      const day = String(d.getDate()).padStart(2, '0');
+      return `<a href="event.html?id=${encodeURIComponent(e.id)}" class="flex gap-6 border-b border-slate-200 py-5 transition hover:bg-lion-50 px-5">
+        <div class="w-20 shrink-0 bg-purple py-3 text-center text-white"><p class="text-sm font-bold">${mon}</p><p class="text-sm font-bold">${day}</p></div>
+        <div><p class="font-bold text-lion-600">${e.title.replace(/</g,'&lt;')}</p><p class="mt-1 text-sm text-slate-600">${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}${e.place ? ' &bull; ' + e.place : ''}</p></div>
+      </a>`;
+    }).join('');
+  })();
+  </script>
+</body>
+</html>

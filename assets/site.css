@@ -16,8 +16,8 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
 
 
 /* Dark navy wash so white text reads over any photo */
-.scrim { background: linear-gradient(100deg, rgba(16,23,58,.92) 0%, rgba(37,51,111,.72) 45%, rgba(16,23,58,.35) 100%); }
-.scrim-b { background: linear-gradient(180deg, rgba(16,23,58,.15) 0%, rgba(16,23,58,.85) 100%); }
+.scrim { background: linear-gradient(100deg, rgba(13,34,64,.92) 0%, rgba(0,51,141,.72) 45%, rgba(13,34,64,.35) 100%); }
+.scrim-b { background: linear-gradient(180deg, rgba(13,34,64,.15) 0%, rgba(13,34,64,.85) 100%); }
 
 /* ---------- Image tiles: zoom on hover ---------- */
 .tile img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -38,14 +38,14 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
 
 /* ---------- Cards ---------- */
 .card-lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease; }
-.card-lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px rgba(16,23,58,.4); }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px rgba(13,34,64,.4); }
 
 .glass { background: rgba(255,255,255,.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18); }
 
 /* ---------- Nav: white text over the hero, dark once scrolled or on solid pages ---------- */
-#nav .nav-link { color: #334155; transition: background .25s ease, color .25s ease; }
-#nav .nav-link:hover { background: #EEF0F9; color: #25336F; }
-#nav .nav-link.is-current { color: #25336F; background: #EEF0F9; }
+#nav .nav-link , .menu-row .nav-link { color: #FFFFFF; transition: background .25s ease, color .25s ease; }
+#nav .nav-link:hover , .menu-row .nav-link:hover { background: rgba(255,255,255,.14); color: #FFFFFF; }
+#nav .nav-link.is-current , .menu-row .nav-link.is-current { color: #FFFFFF; background: rgba(255,255,255,.2); }
 
 /* ---------- Marquee (news ticker) ---------- */
 .marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
@@ -61,7 +61,7 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
 @keyframes pulse { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
 
 /* ---------- Form focus ---------- */
-.field:focus { outline: none; box-shadow: 0 0 0 4px rgba(37,51,111,.16); border-color: #25336F; }
+.field:focus { outline: none; box-shadow: 0 0 0 4px rgba(0,51,141,.16); border-color: #00338D; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -75,7 +75,7 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
   background: rgba(255,255,255,.82);
   -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1);
   border: 1px solid rgba(255,255,255,.95);
-  box-shadow: 0 18px 40px -22px rgba(16,23,58,.35);
+  box-shadow: 0 18px 40px -22px rgba(13,34,64,.35);
   padding-left: 56px; padding-right: 56px;
   opacity: 0; transform: translateY(20px);
   transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
@@ -103,35 +103,35 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
 .hero-card-left h2.cap-item { clip-path: inset(0 0 14% 0); }
 .slide.is-active .hero-card-left h2.cap-item { clip-path: inset(0 0 0 0); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1), clip-path 1.1s cubic-bezier(.2,.7,.2,1); }
 .hero-card-left a { transition: transform .3s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s, box-shadow .3s; }
-.hero-card-left a:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(37,51,111,.6); }
+.hero-card-left a:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(0,51,141,.6); }
 
 /* Brand tint: a light blue multiply wash so stock and district photos sit in one palette */
 .brand-tint { position: relative; }
-.brand-tint::after { content: ""; position: absolute; inset: 0; background: #25336F; opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
+.brand-tint::after { content: ""; position: absolute; inset: 0; background: #00338D; opacity: .22; mix-blend-mode: multiply; pointer-events: none; }
 
 /* Light-section background: soft brand glows plus two blurred orbs, behind content */
 .bg-mesh {
   position: relative; isolation: isolate; overflow: hidden;
   background:
-    radial-gradient(900px 480px at 0% 0%, rgba(37,51,111,.11), transparent 60%),
-    radial-gradient(760px 440px at 100% 100%, rgba(244,182,54,.17), transparent 62%),
+    radial-gradient(900px 480px at 0% 0%, rgba(0,51,141,.11), transparent 60%),
+    radial-gradient(760px 440px at 100% 100%, rgba(235,183,0,.17), transparent 62%),
     #FFFFFF;
 }
 .bg-mesh::before, .bg-mesh::after {
   content: ""; position: absolute; border-radius: 9999px; pointer-events: none; z-index: -1; filter: blur(12px);
 }
-.bg-mesh::before { width: 420px; height: 420px; right: -150px; top: -130px; background: radial-gradient(circle, rgba(37,51,111,.18), transparent 70%); }
-.bg-mesh::after  { width: 360px; height: 360px; left: -170px; bottom: -170px; background: radial-gradient(circle, rgba(244,182,54,.26), transparent 70%); }
+.bg-mesh::before { width: 420px; height: 420px; right: -150px; top: -130px; background: radial-gradient(circle, rgba(0,51,141,.18), transparent 70%); }
+.bg-mesh::after  { width: 360px; height: 360px; left: -170px; bottom: -170px; background: radial-gradient(circle, rgba(235,183,0,.26), transparent 70%); }
 
 /* One continuous light surface behind the homepage content sections (no edges between sections) */
 .page-flow {
   position: relative; isolation: isolate;
   background-color: #FFFFFF;
   background-image:
-    radial-gradient(900px 620px at 0% 6%, rgba(37,51,111,.09), transparent 62%),
-    radial-gradient(820px 600px at 100% 26%, rgba(244,182,54,.13), transparent 62%),
-    radial-gradient(940px 720px at 0% 58%, rgba(37,51,111,.08), transparent 62%),
-    radial-gradient(820px 620px at 100% 84%, rgba(244,182,54,.12), transparent 62%);
+    radial-gradient(900px 620px at 0% 6%, rgba(0,51,141,.09), transparent 62%),
+    radial-gradient(820px 600px at 100% 26%, rgba(235,183,0,.13), transparent 62%),
+    radial-gradient(940px 720px at 0% 58%, rgba(0,51,141,.08), transparent 62%),
+    radial-gradient(820px 620px at 100% 84%, rgba(235,183,0,.12), transparent 62%);
 }
 
 /* Per-section colour: each light section gets its own tint that fades out at the top and bottom edges */
@@ -141,7 +141,116 @@ body { background: #F4F6FA; -webkit-font-smoothing: antialiased; text-rendering:
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
 }
-.tint-blue::before  { background: radial-gradient(60% 80% at 0% 40%, rgba(37,51,111,.26), transparent 70%), radial-gradient(50% 70% at 100% 90%, rgba(126,141,203,.30), transparent 70%); }
-.tint-gold::before  { background: radial-gradient(60% 80% at 100% 30%, rgba(244,182,54,.40), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(251,223,160,.55), transparent 70%); }
-.tint-coral::before { background: radial-gradient(60% 80% at 0% 20%, rgba(241,92,62,.22), transparent 70%), radial-gradient(50% 70% at 100% 100%, rgba(244,182,54,.28), transparent 70%); }
-.tint-mix::before   { background: radial-gradient(55% 80% at 20% 50%, rgba(126,141,203,.36), transparent 70%), radial-gradient(55% 80% at 90% 40%, rgba(244,182,54,.34), transparent 70%); }
+.tint-blue::before  { background: radial-gradient(60% 80% at 0% 40%, rgba(0,51,141,.26), transparent 70%), radial-gradient(50% 70% at 100% 90%, rgba(64,124,202,.30), transparent 70%); }
+.tint-gold::before  { background: radial-gradient(60% 80% at 100% 30%, rgba(235,183,0,.40), transparent 70%), radial-gradient(45% 60% at 0% 100%, rgba(251,223,160,.55), transparent 70%); }
+.tint-coral::before { background: radial-gradient(60% 80% at 0% 20%, rgba(255,91,53,.22), transparent 70%), radial-gradient(50% 70% at 100% 100%, rgba(235,183,0,.28), transparent 70%); }
+.tint-mix::before   { background: radial-gradient(55% 80% at 20% 50%, rgba(64,124,202,.36), transparent 70%), radial-gradient(55% 80% at 90% 40%, rgba(235,183,0,.34), transparent 70%); }
+
+/* Official brand gradient (Brand Guidelines 3.2, solid gradient): navy → blue → purple */
+.brand-gradient { background: linear-gradient(90deg, #0D2240 0%, #00338D 50%, #7A2582 100%); }
+
+/* Yellow top bar: official brand yellow (Pantone 7406 / #FFCF06) with navy text */
+.brand-gold { background: linear-gradient(90deg, #EBB700 0%, #FFCF06 50%, #F7C95F 100%); }
+
+/* Mega menu: opens on hover or keyboard focus */
+.mega { position: relative; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; z-index: 60; width: min(880px, 92vw); margin-top: 0; background: #fff; border-top: 4px solid #EBB700; box-shadow: 0 30px 60px -28px rgba(13,34,64,.45); border-radius: 0; padding: 28px; }
+.mega:hover .mega-panel, .mega:focus-within .mega-panel { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+.mega-panel h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: #00338D; margin-bottom: 10px; }
+.mega-panel a { display: block; padding: 6px 0; font-size: 14px; font-weight: 600; color: #0D2240; }
+.mega-panel a:hover { color: #7A2582; }
+.mega-panel .mega-foot { grid-column: 1 / -1; border-top: 1px solid #E5E7EB; padding-top: 14px; font-size: 12px; color: #55565A; }
+/* Keep header menu labels and buttons on one line */
+#nav .nav-link, .menu-row .nav-link, #nav .btn-shine { white-space: nowrap; }
+
+/* LION AI: our own assistant, styled as an AI feature */
+.ai-chip { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 16px 5px 12px; color: #FFFFFF; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; background: #0D2240; }
+.ai-chip svg { color: #FFCF06; width: 14px; height: 14px; flex-shrink: 0; }
+.ai-chip-lg { padding: 7px 14px; font-size: 12px; }
+@keyframes aiGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(122,37,130,.45); } 50% { box-shadow: 0 0 14px 2px rgba(64,124,202,.55); } }
+
+
+/* District dropdown strip (from district315a2.com menu) */
+.dd { position: relative; }
+.dd-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: #fff; font-size: 13px; font-weight: 600; padding: 10px 12px; border-radius: 4px; }
+.dd-btn:hover, .dd:focus-within > .dd-btn { background: rgba(255,255,255,.12); }
+.dd-panel { display: none; position: absolute; left: 0; top: 100%; min-width: 270px; background: #fff; border-top: 4px solid #EBB700; border-radius: 0; padding: 8px 0; box-shadow: 0 30px 60px -28px rgba(13,34,64,.45); z-index: 60; }
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { display: block; }
+.dd-panel a { display: block; padding: 9px 18px; font-size: 14px; font-weight: 600; color: #0D2240; }
+.dd-panel a:hover { color: #7A2582; background: #F4F6FA; }
+
+/* Header menu: compact district dropdowns so the logo, menu and login fit on one row */
+#nav .dd-btn, .menu-row .dd-btn, .menu-row .nav-link.inline-flex, #nav .nav-link.inline-flex { padding: 8px 8px; font-size: 12.5px; }
+
+/* Keep the mega panel open while the pointer moves from the menu label into it */
+.mega-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+
+/* Square corners site-wide: no radius on Tailwind rounded-* utilities, except circles and the AI pill */
+[class*="rounded"]:not([class*="rounded-full"]):not(.ai-chip) { border-radius: 0 !important; }
+
+/* Menu items that are text only (not links) */
+.dd-panel span { display: block; padding: 9px 18px; font-size: 14px; font-weight: 600; color: #0D2240; cursor: default; }
+
+/* Menu hover: a gold underline grows from the left instead of a filled box */
+.menu-row .dd-btn, .menu-row .nav-link { position: relative; background: transparent !important; transition: color .2s ease; }
+.menu-row .dd-btn::after, .menu-row .nav-link::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; background: #EBB700; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.menu-row .dd-btn:hover, .menu-row .dd-btn:focus-visible, .menu-row .dd:focus-within > .dd-btn, .menu-row .nav-link:hover, .menu-row .nav-link.is-current { color: #EBB700; }
+.menu-row .dd-btn:hover::after, .menu-row .dd-btn:focus-visible::after, .menu-row .dd:focus-within > .dd-btn::after, .menu-row .nav-link:hover::after, .menu-row .nav-link.is-current::after { transform: scaleX(1); }
+
+/* No shadows anywhere on the site */
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+
+/* Calendar section stays flat (no glow) */
+#calendar::before, #calendar::after { background: none !important; filter: none !important; }
+
+/* Light outline on white boxes, so cards stand apart from the background (no shadows) */
+.bg-white:not(.mega-panel):not(.dd-panel):not(header):not(#mobile-menu) { outline: 1px solid #E2E8F0; outline-offset: -1px; }
+
+/* Mega menu column titles: brand-yellow angled tab (angle from the brand guide, p. 32) */
+.mega-panel h3 { display: inline-block; background: #EBB700; color: #0D2240; padding: 8px 104px 8px 24px; margin-bottom: 14px; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); font-size: 12px; letter-spacing: .08em; }
+
+/* Homepage hero: the text card is always visible (no slider) */
+#home .hero-card { opacity: 1 !important; transform: none !important; }
+
+/* Hero text card: blurred glass with a white radial fade */
+#home .hero-card { background: radial-gradient(#ffffff, transparent) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Hero text card: no border */
+#home .hero-card { border: 0 !important; outline: none !important; }
+
+/* Full-width sections are not boxes: no outline on them */
+section.bg-white { outline: 0 !important; }
+
+/* Menu key: colour dots show where each link goes (International / Our site / Coming soon) */
+.lk { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 8px; vertical-align: middle; flex-shrink: 0; }
+.lk-intl { background: #7DB4FF; }
+.lk-ours { background: #FFCF06; }
+.lk-soon { background: #FF8A6B; }
+.mega-panel .lk-intl, .dd-panel .lk-intl { background: #407CCA; }
+.mega-panel .lk-ours, .dd-panel .lk-ours { background: #EBB700; }
+.mega-panel .lk-soon, .dd-panel .lk-soon { background: #FF5B35; }
+.brand-gold .lk { border: 1px solid #0D2240; }
+.dd-link { display: flex; align-items: center; }
+.menu-row .dd-btn .lk { margin-right: 6px; }
+.dd-panel .dd-link { padding: 9px 18px; font-size: 14px; font-weight: 600; color: #0D2240; }
+.mega-panel .dd-link { padding: 6px 0; font-size: 14px; font-weight: 600; color: #0D2240; }
+.dd-panel .dd-link:hover, .mega-panel .dd-link:hover { color: #7A2582; background: #F4F6FA; }
+
+/* Menu panel rows: the dot and the label sit on one line */
+.dd-panel .dd-link span, .mega-panel .dd-link span { display: inline; padding: 0; font-size: inherit; font-weight: inherit; color: inherit; cursor: pointer; }
+
+/* Region filter chips: the selected chip takes the brand blue */
+[data-zone-chip][aria-pressed="true"] { background-color: #00338D !important; border-color: #00338D !important; color: #FFFFFF !important; }
+[data-zone-chip][aria-pressed="false"] { background-color: #FFFFFF !important; border-color: #E2E8F0 !important; color: #334155 !important; }
+
+/* Flush grids: cards touch with one shared hairline between them (no gap) */
+.flush { border-left: 1px solid #E2E8F0; border-top: 1px solid #E2E8F0; }
+.flush > * { outline: 0 !important; border-color: #E2E8F0 !important; border-right-width: 1px; border-bottom-width: 1px; border-style: solid; }
+.flush > .border-t-4 { border-top-color: #EBB700 !important; }
+
+/* LION AI chip: animated sweep across the pill and a gentle sparkle pulse (no shadows) */
+.ai-chip { background: linear-gradient(90deg, #0D2240, #7A2582, #00338D, #0D2240) !important; background-size: 300% 100%; animation: aiSweep 6s linear infinite; }
+.ai-chip svg { animation: aiSpark 2.4s ease-in-out infinite; transform-origin: center; }
+@keyframes aiSweep { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+@keyframes aiSpark { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.18) rotate(18deg); opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .ai-chip, .ai-chip svg { animation: none; } }

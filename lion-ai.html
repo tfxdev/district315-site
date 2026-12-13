@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LION AI · District 315 A2</title>
+  <meta name="description" content="LION AI, the District 315 A2 assistant for Lions members in Bangladesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=39" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw-config.js"></script>
+  <style>
+    .ai-orb { background: conic-gradient(from 180deg, #7A2582, #00338D, #407CCA, #EBB700, #7A2582); filter: blur(70px); opacity: .5; }
+    .msg-in { animation: msgIn .35s ease-out both; }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .typing i { animation: blink 1.2s infinite; font-style: normal; }
+    .typing i:nth-child(2) { animation-delay: .2s; }
+    .typing i:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 0%,80%,100% { opacity: .2 } 40% { opacity: 1 } }
+    #chat-log { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="font-sans text-slate-700 antialiased">
+  <!-- TOP BAR -->
+  <div class="brand-gold text-ink"><div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-xs lg:px-8"><div class="flex items-center gap-4"><p class="font-semibold">Welcome to Lions District 315 A2</p><span class="hidden items-center gap-3 text-[11px] font-semibold lg:inline-flex"><span class="inline-flex items-center gap-1"><i class="lk lk-intl"></i>International</span><span class="inline-flex items-center gap-1"><i class="lk lk-ours"></i>Our site</span><span class="inline-flex items-center gap-1"><i class="lk lk-soon"></i>Coming soon</span></span></div><div class="flex items-center gap-4 xl:gap-5"><a href="lion-ai.html" class="ai-chip"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6L15.5 18.5l2.6-.9z"/></svg><span>LION AI</span></a><a href="https://www.lionsclubs.org/en/resources-for-members/resource-center" target="_blank" rel="noopener" class="hidden font-semibold hover:text-purple md:inline">LCIF</a><a href="https://lionportal.org" target="_blank" rel="noopener" class="hidden font-semibold hover:text-purple md:inline">Lion Portal</a><a href="https://www2.lionsclubs.org" target="_blank" rel="noopener" class="hidden font-semibold hover:text-purple lg:inline">Shop</a><a href="https://lionscon.lionsclubs.org" target="_blank" rel="noopener" class="hidden font-semibold hover:text-purple lg:inline">Convention</a><a href="login.html" class="font-bold hover:text-purple">Member login</a></div></div></div>
+  <header id="nav" class="relative z-50 brand-gradient transition-shadow duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
+      <a href="index.html" class="flex shrink-0 items-center">
+        <img src="images/district-315-a2-logo-white.png" alt="District 315 A2 · Lions Clubs Bangladesh" class="h-12 w-auto" />
+      </a>
+      
+      <div class="flex items-center gap-2"><a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="btn-shine hidden rounded bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-400 sm:inline-flex">Donate</a><button id="search-open" type="button" aria-label="Open search" class="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white transition hover:bg-white/10"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg></button>
+        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu" class="grid h-10 w-10 place-items-center rounded border border-white/30 text-white xl:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+<div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-5 pb-5 xl:hidden"><div class="pt-2"><p class="pt-3 text-xs font-bold uppercase tracking-wider text-lion-600">Lions International</p><a href="https://www.lionsclubs.org/en/about-us/our-organization/about-lions-international" target="_blank" rel="noopener" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-intl"></i>About Lions International</a><a href="https://www.lionsclubs.org/en/start-our-approach/club-locator" target="_blank" rel="noopener" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-intl"></i>Find a Club</a><a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-intl"></i>Donate to LCIF</a><a href="https://www.lionsclubs.org/en/node/16841" target="_blank" rel="noopener" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-intl"></i>Join Lions</a><p class="pt-3 text-xs font-bold uppercase tracking-wider text-lion-600">District</p><a href="index.html#about" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>About the district</a><a href="leaders.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>Our leaders</a><a href="clubs.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>District clubs</a><a href="childhood-cancer.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>Childhood cancer</a><a href="resources.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>District Resources and Library</a><a href="district-calendar.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>District calendar</a><a href="contact.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>Contact</a><a href="lion-ai.html" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-ours"></i>LION AI</a><p class="pt-3 text-xs font-bold uppercase tracking-wider text-lion-600">Coming soon</p><a href="coming-soon.html?page=Honorable%20PDGs" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-soon"></i>Honorable PDGs</a><a href="coming-soon.html?page=Diabetes" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-soon"></i>Diabetes</a><a href="coming-soon.html?page=Leo%20clubs" class="block py-2 pl-3 text-sm font-semibold text-slate-700"><i class="lk lk-soon"></i>Leo clubs</a></div></div>
+  </header>
+  <div class="menu-row sticky top-0 z-50 hidden border-t border-white/10 bg-ink xl:block"><div class="mx-auto max-w-7xl px-5 lg:px-8"><nav class="flex min-w-0 items-center gap-0.5"><div class="mega relative"><button type="button" aria-haspopup="true" class="nav-link inline-flex items-center gap-1 rounded px-3.5 py-2 text-sm font-semibold"><i class="lk lk-intl"></i>Lions International<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="mega-panel"><div><h3>About Us</h3><a href="https://www.lionsclubs.org/en/about-us/our-organization/about-lions-international" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>About Lions International</span></a><a href="https://www.lionsclubs.org/en/discover-our-clubs/interactive-timeline" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Our History</span></a><a href="https://www.lionsclubs.org/en/discover-our-clubs/our-leaders" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Our Leaders</span></a><a href="https://www.lionsclubs.org/en/about-us/our-organization/core-values" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Our Core Values</span></a><a href="https://www.lionsclubs.org/en/about-us/our-membership/membership-club-types" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Membership and Club Types</span></a><a href="https://www.lionsclubs.org/en/about-us/our-membership/what-is-a-lion" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>What is a Lion?</span></a><a href="https://www.lionsclubs.org/en/about-us/our-foundation/about-our-foundation" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>About Our Foundation</span></a><a href="https://www.lionsclubs.org/en/explore-our-foundation/annual-report" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Foundation Annual Report</span></a></div><div><h3>Our Impact</h3><a href="https://www.lionsclubs.org/en/our-impact/our-service/our-global-impact" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Our Global Impact</span></a><a href="https://www.lionsclubs.org/en/our-impact/our-service/ways-we-serve" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Ways We Serve</span></a><a href="https://www.lionsclubs.org/en/our-impact/our-partnerships/partnerships" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Partnerships</span></a><a href="https://www.lionsclubs.org/en/our-impact/our-stories/lion-stories" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Lion Stories</span></a><a href="https://www.lionsclubs.org/en/discover-our-foundation/corporate-social-responsibility" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Corporate Social Responsibility</span></a><a href="https://www.lionsclubs.org/en/footer/lions-press-center" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Press Center</span></a></div><div><h3>Get Involved</h3><a href="https://www.lionsclubs.org/en/node/16841" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Join Lions</span></a><a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Donate to LCIF</span></a><a href="https://www.lionsclubs.org/en/start-our-approach/club-locator" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Find a Club</span></a><a href="https://www.lionsclubs.org/en/join/why-become-a-lion/member-benefits" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Member Benefits</span></a><a href="https://www.lionsclubs.org/en/member-resource-center" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Member Resource Center</span></a><a href="https://www.lionsclubs.org/en/explore-our-clubs/eyeglasses-and-hearing-aids-recycling" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Donate Eyeglasses &amp; Hearing Aids</span></a></div><p class="mega-foot">Light blue dots open lionsclubs.org. Yellow dots are pages on this site. Grey dots are coming soon.</p></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Lions<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="index.html#about" class="dd-link"><i class="lk lk-ours"></i><span>About Us</span></a><a href="coming-soon.html?page=Mission%20and%20history" class="dd-link"><i class="lk lk-soon"></i><span>Mission and history</span></a><a href="coming-soon.html?page=Purpose%20and%20code%20of%20ethics" class="dd-link"><i class="lk lk-soon"></i><span>Purpose and code of ethics</span></a><a href="coming-soon.html?page=Presidential%20theme" class="dd-link"><i class="lk lk-soon"></i><span>Presidential theme</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">District Dignitaries<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="leaders.html" class="dd-link"><i class="lk lk-ours"></i><span>Our District Governor</span></a><a href="leaders.html" class="dd-link"><i class="lk lk-ours"></i><span>Past and vice governors</span></a><a href="leaders.html#committees" class="dd-link"><i class="lk lk-ours"></i><span>Standing committees</span></a><a href="leaders.html#zones" class="dd-link"><i class="lk lk-ours"></i><span>Zone and region chairs</span></a><a href="coming-soon.html?page=Honorable%20PDGs" class="dd-link"><i class="lk lk-soon"></i><span>Honorable PDGs</span></a><a href="coming-soon.html?page=DG%20team%20and%20coordinators" class="dd-link"><i class="lk lk-soon"></i><span>DG team and coordinators</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Our District<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="index.html#about" class="dd-link"><i class="lk lk-ours"></i><span>About the district</span></a><a href="coming-soon.html?page=Mission%20and%20history" class="dd-link"><i class="lk lk-soon"></i><span>Mission and history</span></a><a href="coming-soon.html?page=Purpose%20and%20code%20of%20ethics" class="dd-link"><i class="lk lk-soon"></i><span>Purpose and code of ethics</span></a><a href="clubs.html" class="dd-link"><i class="lk lk-ours"></i><span>District clubs</span></a><a href="coming-soon.html?page=Region%20and%20zone%20allocation" class="dd-link"><i class="lk lk-soon"></i><span>Region and zone allocation</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Global Causes<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="childhood-cancer.html" class="dd-link"><i class="lk lk-ours"></i><span>Childhood cancer</span></a><a href="coming-soon.html?page=Diabetes" class="dd-link"><i class="lk lk-soon"></i><span>Diabetes</span></a><a href="coming-soon.html?page=Vision" class="dd-link"><i class="lk lk-soon"></i><span>Vision</span></a><a href="coming-soon.html?page=Hunger" class="dd-link"><i class="lk lk-soon"></i><span>Hunger</span></a><a href="coming-soon.html?page=Environment" class="dd-link"><i class="lk lk-soon"></i><span>Environment</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Leo<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="coming-soon.html?page=About%20Leo" class="dd-link"><i class="lk lk-soon"></i><span>About Leo</span></a><a href="coming-soon.html?page=Leo%20executive%20committee" class="dd-link"><i class="lk lk-soon"></i><span>Leo executive committee</span></a><a href="coming-soon.html?page=Leo%20cabinet" class="dd-link"><i class="lk lk-soon"></i><span>Leo cabinet</span></a><a href="coming-soon.html?page=Leo%20clubs" class="dd-link"><i class="lk lk-soon"></i><span>Leo clubs</span></a></div></div><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Members Area<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="login.html" class="dd-link"><i class="lk lk-ours"></i><span>District member login</span></a><a href="https://www.lionsclubs.org/en/member-resource-center" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>Lions member portal</span></a></div></div><a class="dd-btn" href="resources.html"><i class="lk lk-ours"></i>District Resources and Library</a><div class="dd"><button type="button" class="dd-btn" aria-haspopup="true">Event Calendar<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel"><a href="district-calendar.html" class="dd-link"><i class="lk lk-ours"></i><span>District calendar</span></a><a href="https://www.lionsclubs.org/en/resources-for-members/lions-events-calendar" target="_blank" rel="noopener" class="dd-link"><i class="lk lk-intl"></i><span>International calendar</span></a></div></div><a class="dd-btn" href="contact.html"><i class="lk lk-ours"></i>Contact</a></nav></div></div>
+  <div id="search-overlay" class="fixed inset-0 z-[100] hidden items-start justify-center bg-ink/55 px-5 pt-24 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Site search"><div class="w-full max-w-2xl"><div class="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-glow"><svg class="ml-2 h-5 w-5 text-lion-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Search clubs, events, projects and pages…" class="flex-1 bg-transparent px-2 py-2 text-lg text-ink outline-none placeholder:text-slate-400" /><button id="search-close" type="button" aria-label="Close search" class="rounded-full p-2 text-slate-500 hover:bg-slate-100"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul id="search-results" class="mt-4 space-y-2"></ul><p class="mt-5 text-center text-xs text-white/75">Press Esc to close</p></div></div>
+
+  <!-- HERO: three photo slides, one white card centred over each -->
+
+  <main>
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <div class="ai-orb absolute -right-24 -top-24 h-96 w-96 rounded-full"></div>
+      <div class="ai-orb absolute -bottom-32 -left-20 h-80 w-80 rounded-full"></div>
+      <div class="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-20">
+
+        <div class="self-center">
+          <span class="ai-chip">LION AI</span>
+          <h1 class="mt-5 text-4xl font-black leading-tight sm:text-5xl">Ask LION AI about clubs, events and service.</h1>
+          <p class="mt-5 max-w-lg text-lg text-white/80">LION AI is our own assistant for Lions members across District 315 A2. Ask where to find a club, what is happening this month, or how to get involved.</p>
+          <div class="mt-7 flex flex-wrap gap-2 text-sm" aria-label="Suggested questions">
+            <button type="button" data-ask="Find a club" class="rounded-full border border-white/25 bg-white/5 px-4 py-2 font-semibold hover:bg-white/15">Find a club</button>
+            <button type="button" data-ask="Upcoming events" class="rounded-full border border-white/25 bg-white/5 px-4 py-2 font-semibold hover:bg-white/15">Upcoming events</button>
+            <button type="button" data-ask="How do I join?" class="rounded-full border border-white/25 bg-white/5 px-4 py-2 font-semibold hover:bg-white/15">How do I join?</button>
+            <button type="button" data-ask="Who is the District Governor?" class="rounded-full border border-white/25 bg-white/5 px-4 py-2 font-semibold hover:bg-white/15">Who leads the district?</button>
+          </div>
+          <p class="mt-7 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-semibold text-gold">
+            <span class="h-2 w-2 rounded-full bg-gold"></span> Preview: answers come from a fixed list. The full assistant is in development.
+          </p>
+        </div>
+
+        <div class="flex h-[560px] flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-glow">
+          <div class="flex items-center gap-3 border-b border-slate-200 bg-gradient-to-r from-purple/10 to-lion-50 px-5 py-4">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-purple to-lion-600 font-black text-white">L</span>
+            <div class="min-w-0">
+              <p class="font-bold">LION AI</p>
+              <p class="flex items-center gap-1.5 text-xs text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Online · preview</p>
+            </div>
+          </div>
+
+          <div id="chat-log" class="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-5 text-sm" aria-live="polite"></div>
+
+          <form id="chat-form" class="flex gap-2 border-t border-slate-200 p-4">
+            <input id="chat-input" type="text" autocomplete="off" maxlength="200" placeholder="Ask LION AI a question…" class="flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-lion-600 focus:ring-4 focus:ring-lion-600/15" />
+            <button type="submit" class="rounded-full bg-gradient-to-r from-purple to-lion-600 px-5 py-2.5 text-sm font-bold text-white shadow-soft transition hover:opacity-90">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-mist">
+      <div class="mx-auto grid max-w-6xl gap-5 px-5 py-14 sm:grid-cols-3 lg:px-8">
+        <div class="rounded-2xl bg-white p-6 shadow-soft"><p class="text-xs font-bold uppercase tracking-wider text-purple">Clubs</p><h3 class="mt-2 text-lg font-black text-ink">Find your club</h3><p class="mt-2 text-sm">Search clubs by name or zone in the directory.</p><a href="clubs.html" class="mt-4 inline-block text-sm font-bold text-lion-600 hover:text-purple">Open the club directory &rarr;</a></div>
+        <div class="rounded-2xl bg-white p-6 shadow-soft"><p class="text-xs font-bold uppercase tracking-wider text-purple">Events</p><h3 class="mt-2 text-lg font-black text-ink">What is happening</h3><p class="mt-2 text-sm">District and club events, on the district calendar.</p><span class="mt-4 inline-block text-sm font-bold text-lion-600 hover:text-purple" aria-disabled="true">Open the event calendar &rarr;</span></div>
+        <div class="rounded-2xl bg-white p-6 shadow-soft"><p class="text-xs font-bold uppercase tracking-wider text-purple">Get involved</p><h3 class="mt-2 text-lg font-black text-ink">Join or donate</h3><p class="mt-2 text-sm">Become a Lion or support LCIF grants.</p><a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="mt-4 inline-block text-sm font-bold text-lion-600 hover:text-purple">Donate to LCIF &rarr;</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative isolate overflow-hidden brand-gradient text-white/75">
+    <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+    <!-- Top band: actions + social -->
+    <div class="border-b border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-10 md:flex-row lg:px-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.2em] text-gold">Get involved</p>
+          <p class="mt-2 text-xl font-extrabold text-white">Serve with District 315 A2</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="btn-shine rounded bg-coral px-6 py-3 text-sm font-bold text-white transition hover:bg-coral-600" aria-disabled="true">Join us</span>
+          <a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="rounded bg-gold px-6 py-3 text-sm font-bold text-ink transition hover:bg-gold-400">Donate</a>
+          <div class="ml-2 flex items-center gap-2">
+            <a href="#" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition hover:border-gold hover:text-gold"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 8V6c0-1 .5-1.5 1.5-1.5H17V1h-3c-3 0-4 2-4 4.5V8H7v3.5h3V23h4V11.5h3l.5-3.5H14z"/></svg></a>
+            <a href="#" aria-label="X (Twitter)" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition hover:border-gold hover:text-gold"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9.1L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg></a>
+            <a href="#" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition hover:border-gold hover:text-gold"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick links: district offices -->
+    <div class="border-b border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 px-5 py-6 text-[11px] font-bold uppercase tracking-[.15em] lg:px-8">
+        <a href="#governor" class="border-t-2 border-teal-400 bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10">District Governor</a>
+        <span class="border-t-2 border-sky-400 bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10" aria-disabled="true">Honorable PDG's</span>
+        <span class="border-t-2 border-blue-400 bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10" aria-disabled="true">DG Team</span>
+        <span class="border-t-2 border-red-400 bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10" aria-disabled="true">GAT &amp; LCIF Co-ordinator</span>
+        <span class="border-t-2 border-emerald-400 bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10" aria-disabled="true">Standing Committee</span>
+        <span class="border-t-2 border-gold bg-white/5 px-4 py-2.5 text-white transition hover:bg-white/10" aria-disabled="true">Region &amp; Zone Chairperson</span>
+      </div>
+    </div>
+
+    <!-- Main columns -->
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-4">
+        <div class="inline-block p-3"><img src="images/lions-clubs-bangladesh-district-315-a2.png?v=4" alt="District 315 A2" class="h-10 w-auto" /></div>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed">Lions Clubs International · District 315 A2, Bangladesh. Serving communities across Bangladesh through service, health, youth and environmental projects.</p>
+        <div class="mt-6 flex items-center gap-4">
+          <img src="images/dg-badge.png" alt="Mohsin Imam Chowdhury, District Governor 2026–2027" class="h-24 w-24 rounded-full object-cover ring-2 ring-gold/60" />
+          <div class="text-xs">
+            <p class="font-bold uppercase tracking-wider text-gold">District Governor</p>
+            <p class="mt-1 text-white">Mohsin Imam Chowdhury PMJF</p>
+            <p class="text-white/60">2026–2027</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-gold">Explore</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="#about" class="transition hover:text-gold">About the district</a></li>
+          <li><a href="#leadership" class="transition hover:text-gold">Leadership</a></li>
+          <li><a href="clubs.html" class="transition hover:text-gold">Clubs</a></li>
+          <li><a href="#events" class="transition hover:text-gold">Events</a></li>
+          <li><a href="#projects" class="transition hover:text-gold">Service projects</a></li>
+          <li><a href="#points" class="transition hover:text-gold">Contest points</a></li>
+          <li><span class="transition hover:text-gold" aria-disabled="true">Notices</span></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-gold">Contact</p>
+        <ul class="mt-5 space-y-4 text-sm leading-relaxed">
+          <li>District 315 A2, Bangladesh</li>
+          <li>Lions Tower, Begum Rokeya Sarani,<br />Agargaon, Dhaka-1207</li>
+          <li>Tel: <a href="tel:9114315" class="transition hover:text-gold">9114315</a></li>
+          <li>Email: <a href="mailto:district315a2@gmail.com" class="break-all transition hover:text-gold">district315a2@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-gold">Members</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="login.html" class="transition hover:text-gold">Member login</a></li>
+          <li><span class="transition hover:text-gold" aria-disabled="true">District login</span></li>
+          <li><a href="https://account.lionsclubs.org/account/login" target="_blank" rel="noopener" class="transition hover:text-gold">LCI login</a></li>
+          <li><span class="transition hover:text-gold" aria-disabled="true">Event calendar</span></li>
+          <li><a class="transition hover:text-gold" href="resources.html">District Resources and Library</a></li>
+          <li><a href="#contact" class="transition hover:text-gold">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-center text-xs text-white/60 md:flex-row md:text-left lg:px-8">
+        <p>© 2022 Lions Bangladesh | District 315 A2 of Lions Clubs International Inc.</p>
+        <p>Powered by Lions Club of Dhaka Diligent</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=3"></script>
+  <script>
+  (() => {
+    const log = document.getElementById('chat-log');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const rules = [
+      { k: /hello|hi\b|hey|salam|assalam/i, a: 'Hello! Ask me about clubs, events, joining, donating, or district leaders.' },
+      { k: /club|find|zone|branch/i, a: 'You can search the club directory by name or zone.', link: ['Open the club directory', 'clubs.html'] },
+      { k: /event|calend|upcoming|meeting/i, a: 'District and club events are listed on the district calendar.', link: ['Open the event calendar', 'district-calendar.html'] },
+      { k: /join|member|become/i, a: 'To join a Lions club, find a club near you and contact its president.', link: ['Find a club', 'clubs.html'] },
+      { k: /donat|give|fund|lcif|grant/i, a: 'You can support LCIF grants and programs through the official donation page.', link: ['Donate to LCIF', 'https://www.lionsclubs.org/en/donate'] },
+      { k: /governor|dg|leader|lead|team/i, a: 'The District Governor and district team are listed on the homepage.', link: ['See the leadership', 'index.html#leadership'] },
+      { k: /project|service|help|volunteer/i, a: 'Current service projects are listed on the homepage.', link: ['See service projects', 'index.html#projects'] },
+      { k: /contact|email|phone|office/i, a: 'You can reach the district office through the contact section.', link: ['Contact the district', 'index.html#contact'] },
+      { k: /ai|lion ai|who are you|what can/i, a: 'I am LION AI, the district assistant. The full version is in development; for now I answer from a fixed list.' }
+    ];
+    const fallback = { a: "I don't have a good answer for that yet. Try asking about clubs, events, joining, donating or leadership." };
+
+    const bubble = (who, text, link) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'msg-in ' + (who === 'me' ? 'flex justify-end' : '');
+      const box = document.createElement('div');
+      box.className = who === 'me'
+        ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-lion-600 px-4 py-3 text-white'
+        : 'max-w-[85%] rounded-2xl rounded-bl-sm bg-mist px-4 py-3 text-ink';
+      box.textContent = text;
+      if (link) {
+        const a = document.createElement('a');
+        a.href = link[1];
+        if (/^https?:/.test(link[1])) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = link[0] + ' \u2192';
+        a.className = 'mt-2 block font-bold text-purple hover:underline';
+        box.appendChild(a);
+      }
+      wrap.appendChild(box);
+      log.appendChild(wrap);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    const typing = () => {
+      const t = document.createElement('div');
+      t.className = 'typing flex gap-1 pl-2 text-lion-600';
+      t.innerHTML = '<i>&bull;</i><i>&bull;</i><i>&bull;</i>';
+      log.appendChild(t);
+      log.scrollTop = log.scrollHeight;
+      return t;
+    };
+
+    const ask = (q) => {
+      const text = q.trim();
+      if (!text) return;
+      bubble('me', text);
+      const t = typing();
+      const hit = rules.find(r => r.k.test(text)) || fallback;
+      setTimeout(() => { t.remove(); bubble('bot', hit.a, hit.link); }, 650);
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); input.value = ''; });
+    document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => ask(b.dataset.ask)));
+
+    bubble('bot', 'Hello, I am LION AI. How can I help you with District 315 A2 today?');
+  })();
+  </script>
+</body>
+</html>

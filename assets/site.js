@@ -83,6 +83,9 @@
       c.classList.toggle('hidden', !ok);
       if (ok) shown++;
     });
+    document.querySelectorAll('[data-region-group]').forEach((g) => {
+      g.classList.toggle('hidden', !g.querySelector('[data-club]:not(.hidden)'));
+    });
     if (empty) empty.classList.toggle('hidden', shown > 0);
     const count = document.getElementById('club-count');
     if (count) count.textContent = shown;
@@ -102,6 +105,50 @@
     const label = btn.innerHTML;
     btn.disabled = true;
     btn.innerHTML = '<span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span><span class="ml-2">Signing in…</span>';
-    setTimeout(() => { btn.disabled = false; btn.innerHTML = label; }, 1400);
+    const email = (form.querySelector('#email') || {}).value || '';
+    const pass = (form.querySelector('#password') || {}).value || '';
+    if (!email.trim() || !pass) {
+      btn.disabled = false; btn.innerHTML = label;
+      let msg = document.getElementById('login-msg');
+      if (!msg) { msg = document.createElement('p'); msg.id = 'login-msg'; msg.className = 'mt-3 text-sm font-semibold text-coral'; form.appendChild(msg); }
+      msg.textContent = 'Please enter your email and password to sign in.';
+      return;
+    }
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+  });
+})();
+
+/* Site search overlay: opens from the header search icon */
+(() => {
+  const ov = document.getElementById('search-overlay');
+  if (!ov) return;
+  const input = document.getElementById('search-input');
+  const list = document.getElementById('search-results');
+  const open = document.getElementById('search-open');
+  const close = document.getElementById('search-close');
+  const items = [
+    ['Find a club', 'clubs.html'], ['Clubs directory', 'clubs.html'], ['Leadership', 'index.html#leadership'],
+    ['Events', 'index.html#events'], ['Service projects', 'index.html#projects'], ['Contest points', 'index.html#points'],
+    ['Contact', 'index.html#contact'], ['LION AI', 'lion-ai.html'], ['Donate to LCIF', 'https://www.lionsclubs.org/en/donate'],
+    ['District Governor', 'index.html#leadership'], ['District clubs', 'clubs.html'],
+    ['Event calendar', 'district-calendar.html'], ['Resources', 'index.html#projects'],
+    ['Leo clubs', 'clubs.html'], ['Lions International', 'https://www.lionsclubs.org/en']
+  ];
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    const hits = q ? items.filter(([t]) => t.toLowerCase().includes(q)) : items.slice(0, 6);
+    list.innerHTML = hits.length
+      ? hits.map(([t, u]) => `<li><a href="${u}" class="flex items-center justify-between rounded-xl bg-white/95 px-5 py-3 font-semibold text-ink shadow-soft hover:bg-white"><span>${t}</span><span class="text-lion-600">&rarr;</span></a></li>`).join('')
+      : '<li class="rounded-xl bg-white/95 px-5 py-3 text-slate-600">No matches. Try a club, event or page name.</li>';
+  };
+  const show = () => { ov.classList.remove('hidden'); ov.classList.add('flex'); render(); setTimeout(() => input.focus(), 30); };
+  const hide = () => { ov.classList.add('hidden'); ov.classList.remove('flex'); };
+  open && open.addEventListener('click', show);
+  close && close.addEventListener('click', hide);
+  ov.addEventListener('click', e => { if (e.target === ov) hide(); });
+  input.addEventListener('input', render);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !ov.classList.contains('hidden')) hide();
+    if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) && ov.classList.contains('hidden') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); show(); }
   });
 })();

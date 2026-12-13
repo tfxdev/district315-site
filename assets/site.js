@@ -152,3 +152,10 @@
     if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) && ov.classList.contains('hidden') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); show(); }
   });
 })();
+
+/* Mobile menu: open one section at a time */
+document.addEventListener('toggle', (e) => {
+  const t = e.target;
+  if (!(t instanceof HTMLDetailsElement) || !t.classList.contains('m-sec') || !t.open) return;
+  document.querySelectorAll('details.m-sec').forEach((d) => { if (d !== t) d.open = false; });
+}, true);

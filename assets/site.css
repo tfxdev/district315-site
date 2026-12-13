@@ -254,3 +254,189 @@ section.bg-white { outline: 0 !important; }
 @keyframes aiSweep { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
 @keyframes aiSpark { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.18) rotate(18deg); opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { .ai-chip, .ai-chip svg { animation: none; } }
+
+/* Menu dropdowns: a yellow angled title tab and roomier rows */
+.dd-panel { min-width: 300px; padding: 6px 0 12px; }
+.dd-panel .dd-title { display: inline-block; margin: 10px 0 8px 16px; padding: 7px 30px 7px 14px; background: #EBB700; color: #0D2240; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.dd-panel .dd-link { padding: 10px 18px; }
+.dd-panel .dd-link:hover { background: #F4F6FA; }
+
+/* Angled title tabs span the full width of their panel */
+.dd-panel .dd-title { display: block; width: 100%; margin: 0 0 8px 0; padding: 9px 40px 9px 18px; box-sizing: border-box; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+.mega-panel h3 { display: block; width: 100%; box-sizing: border-box; }
+
+/* Balanced spacing for the angled titles and their rows */
+.dd-panel .dd-title { padding: 10px 30px 10px 20px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); letter-spacing: .12em; }
+.dd-panel .dd-link { padding-left: 20px; padding-right: 20px; }
+.mega-panel h3 { padding: 10px 30px 10px 20px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.mega-panel .dd-link { padding-left: 0; }
+
+/* Titles keep their natural width, inset with side margins (not full width) */
+.dd-panel .dd-title { display: inline-block; width: auto; margin: 12px 16px 10px 16px; padding: 9px 30px 9px 16px; }
+.mega-panel h3 { display: inline-block; width: auto; margin-left: 0; margin-right: 16px; }
+
+/* Titles span 90% of the panel width, centred */
+.dd-panel .dd-title { display: block; width: 90%; margin: 12px auto 10px; box-sizing: border-box; }
+.mega-panel h3 { display: block; width: 90%; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+
+/* Open menus stand apart from the page: a light outline and a navy base rule (no shadows) */
+.mega-panel, .dd-panel { outline: 1px solid #CBD5E1 !important; outline-offset: 0; border-bottom: 3px solid #0D2240; }
+
+/* Premium menus: wider panels with a soft photo behind the links */
+.mega-panel { width: min(980px, 94vw); background-color: #FFFFFF; }
+.dd-panel { min-width: 340px; background-color: #FFFFFF; }
+
+/* Wider menu panels */
+.mega-panel { width: min(1120px, 94vw); }
+.dd-panel { min-width: 460px; }
+
+/* One shared width for every menu panel; links flow into 1, 2 or 3 columns inside it */
+.mega-panel, .dd-panel { width: min(1000px, 94vw); min-width: 0; }
+.dd-panel { display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); column-gap: 24px; padding: 6px 0 16px; background-size: cover; background-position: right center; background-repeat: no-repeat; }
+.dd-panel .dd-title { grid-column: 1 / -1; justify-self: start; width: auto; margin: 12px 16px 10px 16px; }
+.mega-panel { background-size: cover; background-position: right center; background-repeat: no-repeat; }
+
+/* Open dropdowns use the grid layout (not block) so links flow into columns */
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { display: grid !important; }
+
+/* Menus: links in 1-3 columns, plus one clear photo column (no overlay) */
+.dd-panel { width: auto !important; min-width: 0 !important; background: #FFFFFF !important; display: none !important; grid-template-columns: repeat(var(--cols, 1), 230px) 240px !important; column-gap: 0 !important; padding: 0 !important; }
+.dd-panel .dd-title { grid-column: 1 / span var(--cols, 1); margin: 14px 16px 10px 16px; justify-self: start; }
+.dd-panel .dd-link { grid-column: auto; padding: 10px 18px !important; }
+.dd-photo { grid-column: -1; grid-row: 1 / span 12; min-height: 240px; background-size: cover; background-position: center; }
+.mega-panel { width: auto !important; min-width: 0 !important; grid-template-columns: repeat(3, 230px) 240px !important; background: #FFFFFF !important; padding: 26px 0 0 0 !important; }
+.mega-panel > div { padding: 0 18px; }
+.mega-photo { grid-column: 4; grid-row: 1 / span 3; min-height: 260px; background-size: cover; background-position: center; }
+.mega-panel .mega-foot { grid-column: 1 / span 3; padding: 14px 18px 16px; }
+
+/* Show a dropdown only while it is hovered or focused */
+.dd:hover .dd-panel, .dd:focus-within .dd-panel { display: grid !important; }
+
+/* Keep open menus inside the screen: narrower columns, and right-aligned for the menus near the right edge */
+.dd-panel, .mega-panel { max-width: calc(100vw - 32px); }
+.dd-panel { grid-template-columns: repeat(var(--cols, 1), 200px) minmax(150px, 240px) !important; }
+.menu-row .dd:nth-child(n+6) .dd-panel { left: auto; right: 0; }
+.mega-panel { grid-template-columns: repeat(3, 200px) minmax(150px, 240px) !important; }
+
+/* FINAL menu panel layout: text block (1-3 link columns) + one clear photo column. Hidden until hovered. */
+.dd-panel, .mega-panel { display: none !important; background: #FFFFFF !important; max-width: calc(100vw - 32px); width: auto !important; min-width: 0 !important; padding: 0 !important; }
+.dd:hover > .dd-panel, .dd:focus-within > .dd-panel { display: flex !important; }
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { display: flex !important; }
+.dd-panel { flex-direction: row; align-items: stretch; }
+.dd-main { padding: 6px 0 16px; }
+.dd-cols { display: grid; grid-template-columns: repeat(var(--cols, 1), 200px); }
+.dd-panel .dd-title { display: inline-block; width: auto; margin: 14px 16px 10px 16px; padding: 9px 26px 9px 16px; }
+.dd-panel .dd-link { padding: 10px 18px !important; }
+.dd-photo { width: 240px; flex-shrink: 0; min-height: 220px; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.menu-row .dd:nth-child(n+6) .dd-panel { left: auto; right: 0; }
+.mega-panel { flex-wrap: wrap; }
+.mega-main { display: grid; grid-template-columns: repeat(3, 200px); padding: 26px 0 16px; }
+.mega-main > div { padding: 0 18px; }
+.mega-photo { width: 240px; flex-shrink: 0; min-height: 260px; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.mega-panel .mega-foot { order: 3; width: 100%; padding: 12px 18px 14px; border-top: 1px solid #E5E7EB; }
+
+/* Lions International panel: text block and photo side by side, note across the bottom */
+.mega-panel { display: none !important; }
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { display: grid !important; grid-template-columns: auto 240px; }
+.mega-panel .mega-foot { grid-column: 1 / -1; order: 0; }
+.mega-photo { grid-column: 2; grid-row: 1; }
+.mega-main { grid-column: 1; grid-row: 1; }
+
+/* Lions International mega menu: clean 3-column grid + photo column, note across the bottom */
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { display: grid !important; grid-template-columns: repeat(3, 230px) 250px; width: auto; }
+.mega-panel .mega-main { display: contents; }
+.mega-panel > div:not(.mega-photo):not(.mega-main) { padding: 0; }
+.mega-panel .mega-main > div { padding: 22px 22px 18px; border-right: 1px solid #E5E7EB; }
+.mega-panel .mega-main > div:last-child { border-right: 0; }
+.mega-panel h3 { margin: 0 0 14px 0; width: auto; display: inline-block; padding: 8px 26px 8px 14px; margin-right: 0; }
+.mega-panel .dd-link { padding: 7px 4px; font-size: 14px; font-weight: 600; color: #0D2240; line-height: 1.35; }
+.mega-panel .dd-link:hover { color: #7A2582; background: #F4F6FA; }
+.mega-photo { grid-column: 4; grid-row: 1; min-height: 100%; }
+.mega-panel .mega-foot { grid-column: 1 / -1; grid-row: 2; padding: 12px 22px; border-top: 1px solid #E5E7EB; font-size: 12px; color: #55565A; background: #F8FAFC; }
+.mega-photo { grid-row: 1 / span 2; }
+.mega-panel .mega-foot { grid-column: 1 / span 3; }
+
+/* Mega menu, final design: 3 link columns, a photo column with caption, and a dark footer strip */
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { grid-template-columns: repeat(3, 230px) 260px; background: #FFFFFF; }
+.mega-panel .mega-main > div { padding: 24px 22px 20px; }
+.mega-panel h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; }
+.mega-panel .dd-link { display: flex; align-items: flex-start; padding: 7px 6px; margin: 0 -6px; border-radius: 0; transition: background .2s ease, color .2s ease, padding-left .2s ease; }
+.mega-panel .dd-link:hover { padding-left: 12px; }
+.mega-photo { position: relative; min-height: 320px; background-size: cover; background-position: center; }
+.mega-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 20px; color: #FFFFFF; background: linear-gradient(180deg, rgba(13,34,64,0) 0%, rgba(13,34,64,.92) 70%); }
+.mega-kicker { font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #FFCF06; }
+.mega-title { margin-top: 6px; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.mega-cta { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 700; color: #FFCF06; }
+.mega-cta:hover { color: #FFFFFF; }
+.mega-panel .mega-foot { background: #0D2240; color: rgba(255,255,255,.82); border-top: 0; padding: 12px 22px; font-size: 12px; }
+
+/* Wider mega menu so titles and links fit on one line each */
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { grid-template-columns: repeat(3, 280px) 300px; width: auto; max-width: calc(100vw - 32px); }
+.mega-panel .mega-foot { grid-column: 1 / -1; }
+.mega-photo { grid-row: 1 / span 2; min-height: 340px; }
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { width: max-content !important; max-width: calc(100vw - 32px) !important; box-sizing: border-box; }
+.mega-photo { grid-row: 1; min-height: 0; align-self: stretch; }
+.mega-panel .mega-foot { grid-row: 2; grid-column: 1 / -1; }
+
+/* One title, one column: every dropdown lists its links in a single column */
+.dd-cols { grid-template-columns: minmax(0, 1fr) !important; }
+.dd-panel { min-width: 260px; }
+
+/* Final sizing: panels are as wide as their items need, so text stays on one line */
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { grid-template-columns: repeat(3, 300px) 280px !important; width: max-content !important; }
+.mega-panel .dd-link, .mega-panel h3 { white-space: nowrap; }
+.dd-panel { width: max-content !important; min-width: 300px !important; }
+.dd-panel .dd-link, .dd-panel .dd-title { white-space: nowrap; }
+.dd-cols { grid-template-columns: minmax(0, 1fr) !important; }
+.dd-photo { width: 280px; }
+
+/* Menu layout v2: tight rows, photo sits at its natural height with subtitle and button under it */
+.dd:hover > .dd-panel, .dd:focus-within > .dd-panel { display: grid !important; grid-template-columns: minmax(240px, max-content) 280px !important; align-items: start; }
+.mega:hover > .mega-panel, .mega:focus-within > .mega-panel { display: grid !important; grid-template-columns: repeat(3, minmax(230px, max-content)) 280px !important; align-items: start; }
+.dd-main { padding: 6px 0 14px; }
+.dd-panel .dd-title { margin: 14px 18px 8px 18px; }
+.dd-panel .dd-link, .mega-panel .dd-link { padding: 5px 18px !important; line-height: 1.3; margin: 0; }
+.mega-panel .mega-main > div { padding: 22px 18px 14px; }
+.mega-panel .dd-link { padding: 5px 6px !important; }
+.dd-photo-wrap, .mega-photo-wrap { width: 280px; padding: 16px 18px 18px; display: flex; flex-direction: column; align-self: start; box-sizing: border-box; }
+.dd-photo, .mega-photo { position: static; height: 190px; min-height: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.dd-sub { margin-top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A2582; }
+.dd-more { align-self: flex-start; margin-top: 10px; padding: 9px 16px; background: #00338D; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+.dd-more:hover { background: #7A2582; }
+.mega-panel .mega-foot { grid-column: 1 / -1; grid-row: 2; }
+.mega-panel .mega-photo-wrap { grid-column: 4; grid-row: 1; }
+.mega-panel .dd-more, .dd-panel .dd-more { color: #FFFFFF !important; display: inline-block; padding: 9px 16px; background: #00338D; }
+.mega-panel .dd-more:hover, .dd-panel .dd-more:hover { background: #7A2582; color: #FFFFFF !important; }
+
+/* Photo column: image, title, subtitle and a text link, centred in the column, text left-aligned */
+.dd-photo-wrap, .mega-photo-wrap { width: 280px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px 22px; box-sizing: border-box; text-align: left; }
+.dd-photo-block { width: 236px; display: flex; flex-direction: column; align-items: flex-start; }
+.dd-photo, .mega-photo { width: 100%; height: 150px; min-height: 0; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.dd-ptitle { margin-top: 14px; font-size: 17px; font-weight: 800; line-height: 1.2; color: #0D2240; }
+.dd-sub { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A2582; }
+.dd-more-link { margin-top: 10px; font-size: 13px; font-weight: 700; color: #00338D; text-decoration: underline; text-underline-offset: 3px; }
+.dd-more-link:hover { color: #7A2582; }
+.mega-panel .dd-more-link, .dd-panel .dd-more-link { color: #00338D !important; background: none !important; padding: 0 !important; }
+
+/* Hover intent: menus stay open for a moment after the pointer leaves, so diagonal moves don't close them */
+.dd-panel, .mega-panel { display: grid !important; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .18s ease, visibility 0s linear .25s; }
+.dd:hover > .dd-panel, .dd:focus-within > .dd-panel, .mega:hover > .mega-panel, .mega:focus-within > .mega-panel { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .18s ease, visibility 0s linear 0s; }
+
+/* Phone: keep the top bar on tidy lines */
+.ai-chip { white-space: nowrap; }
+@media (max-width: 640px) { .brand-gold .font-semibold:first-child { white-space: normal; font-size: 11px; } .brand-gold a { white-space: nowrap; } }
+
+/* Mobile menu: collapsible sections (one open at a time), scrollable drawer */
+#mobile-menu { max-height: calc(100vh - 72px); overflow-y: auto; padding: 0 20px 20px; }
+#mobile-menu .m-scroll { padding-top: 8px; }
+.m-sec { border-bottom: 1px solid #E5E7EB; }
+.m-sum { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 4px; cursor: pointer; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0D2240; }
+.m-sum::-webkit-details-marker { display: none; }
+.m-sum:focus-visible { outline: 2px solid #00338D; outline-offset: 2px; }
+.m-chev { width: 18px; height: 18px; color: #00338D; transition: transform .2s ease; flex-shrink: 0; }
+.m-sec[open] > .m-sum .m-chev { transform: rotate(180deg); }
+.m-sec[open] > .m-sum { color: #7A2582; }
+.m-body { padding: 4px 0 14px; }
+.m-sub { padding: 8px 0 4px 12px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7A2582; }
+.m-link { display: flex; align-items: center; padding: 10px 12px; font-size: 14px; font-weight: 600; color: #0D2240; }
+.m-link:hover { background: #F4F6FA; }

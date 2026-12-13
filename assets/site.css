@@ -456,3 +456,8 @@ section.bg-white { outline: 0 !important; }
 .ai-chip:hover { filter: brightness(1.12); }
 @keyframes aiBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @media (prefers-reduced-motion: reduce) { .ai-chip .ai-ico svg { animation: none; } }
+
+/* Desktop menu row: larger type and taller bar */
+.menu-row .nav-link, .menu-row .dd-btn { font-size: 15px !important; padding-top: 15px !important; padding-bottom: 15px !important; }
+.menu-row .nav-link svg, .menu-row .dd-btn svg { width: 14px; height: 14px; }
+.menu-row .lk { width: 9px; height: 9px; }

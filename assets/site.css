@@ -480,3 +480,6 @@ section.bg-white { outline: 0 !important; }
 .mega:hover > .mega-panel, .mega:focus-within > .mega-panel { align-items: stretch !important; }
 .mega-panel .mega-main > div { align-self: stretch; }
 .mega-panel .mega-photo-wrap { align-self: stretch; }
+
+/* Grid without hairline borders between tiles */
+.noline, .noline > * { border: 0 !important; outline: 0 !important; }

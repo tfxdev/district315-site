@@ -7,9 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=124" />
+  <link rel="stylesheet" href="assets/site.css?v=142" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/tw-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body class="font-sans text-slate-700 antialiased">
 
@@ -18,7 +21,7 @@
   <header id="nav" class="relative z-50 brand-gradient transition-shadow duration-300">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2.5 lg:px-8">
       <a href="index.html" class="flex shrink-0 items-center">
-        <img src="images/district-315-a2-logo-white.png" alt="District 315 A2 · Lions Clubs Bangladesh" class="h-12 w-auto" />
+        <img src="images/lions-logo.png" alt="District 315 A2 Bangladesh, Lions Clubs International" class="h-12 w-auto">
       </a>
       
       <div class="flex items-center gap-2"><a href="https://www.lionsclubs.org/en/donate" target="_blank" rel="noopener" class="btn-shine hidden rounded bg-gold px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-gold-400 sm:inline-flex">Donate</a><button id="search-open" type="button" aria-label="Open search" class="grid h-10 w-10 place-items-center rounded-full border border-white/30 text-white transition hover:bg-white/10"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg></button>
@@ -33,8 +36,8 @@
   <div id="search-overlay" class="fixed inset-0 z-[100] hidden items-start justify-center bg-ink/55 px-5 pt-24 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Site search"><div class="w-full max-w-2xl"><div class="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-glow"><svg class="ml-2 h-5 w-5 text-lion-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg><input id="search-input" type="search" autocomplete="off" placeholder="Search clubs, events, projects and pages…" class="flex-1 bg-transparent px-2 py-2 text-lg text-ink outline-none placeholder:text-slate-400" /><button id="search-close" type="button" aria-label="Close search" class="rounded-full p-2 text-slate-500 hover:bg-slate-100"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul id="search-results" class="mt-4 space-y-2"></ul><p class="mt-5 text-center text-xs text-white/75">Press Esc to close</p></div></div>
 
   <!-- HERO: three photo slides, one white card centred over each -->
-  <section id="home" class="relative isolate h-[560px] overflow-hidden bg-ink md:h-[700px]">
-    <iframe class="hero-video absolute left-1/2 top-1/2 -z-10 pointer-events-none" style="width:100vw;height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0" src="https://www.youtube-nocookie.com/embed/H9sMxwwe_WY?autoplay=1&mute=1&loop=1&playlist=H9sMxwwe_WY&controls=0&modestbranding=1&playsinline=1&rel=0" title="District 315 A2 video" allow="autoplay; encrypted-media" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>
+  <section id="home" class="relative isolate h-[560px] overflow-hidden bg-ink md:h-[700px]" style="container-type:size">
+    <iframe class="hero-video absolute left-1/2 top-1/2 -z-10 pointer-events-none" style="width:max(115cqw,204.4cqh);height:max(115cqh,64.7cqw);transform:translate(-50%,-42%);border:0" src="https://www.youtube-nocookie.com/embed/H9sMxwwe_WY?autoplay=1&mute=1&loop=1&playlist=H9sMxwwe_WY&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3" title="District 315 A2 video" allow="autoplay; encrypted-media" allowfullscreen tabindex="-1" aria-hidden="true"></iframe>
     <div class="absolute inset-0 -z-10 bg-ink/30"></div>
     <div class="cap absolute inset-0 z-10 flex items-end justify-start px-5 pb-16 lg:px-16">
       <div class="hero-card hero-card-left">
@@ -92,7 +95,7 @@
         <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-lion-700 md:text-4xl">Our work across the district</h2>
       </div>
       <div class="mt-12 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4 flush noline">
-        <a href="coming-soon.html?page=Link%20coming%20soon" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/lions/vests-members.jpg" alt="Lions members in yellow vests" class="absolute inset-0 h-full w-full object-cover" style="object-position:center 40%" /></a>
+        <a href="coming-soon.html?page=Link%20coming%20soon" class="tile reveal group relative block h-72 overflow-hidden bg-ink lg:h-80"><img src="images/district-315-a2-featured.jpg" alt="District 315 A2 leaders with bouquets" class="absolute inset-0 h-full w-full object-cover" style="object-position:center 40%" /></a>
         <div class="reveal flex h-72 flex-col justify-center bg-ink p-8 text-white lg:h-80" data-delay="0">
           <svg class="h-10 w-10 text-gold" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M16 11a3 3 0 1 0 0-6M17.5 14.5c2 .6 3.3 2.3 3.5 5.5"/></svg>
           <h3 class="mt-4 text-xl font-extrabold">Clubs</h3>
@@ -467,7 +470,7 @@
     <!-- Main columns -->
     <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:px-8">
       <div class="lg:col-span-4">
-        <div class="inline-block p-3"><img src="images/lions-clubs-bangladesh-district-315-a2.png?v=4" alt="District 315 A2" class="h-10 w-auto" /></div>
+        <div class="inline-block p-3"><img src="images/lions-logo.png" alt="District 315 A2 Bangladesh, Lions Clubs International" class="h-10 w-auto"></div>
         <p class="mt-6 max-w-sm text-sm leading-relaxed">Lions Clubs International · District 315 A2, Bangladesh. Serving communities across Bangladesh through service, health, youth and environmental projects.</p>
         <div class="mt-6 flex items-center gap-4">
           <img src="images/dg-badge.png" alt="Mohsin Imam Chowdhury, District Governor 2026–2027" class="h-24 w-24 rounded-full object-cover ring-2 ring-gold/60" />

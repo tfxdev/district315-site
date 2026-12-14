@@ -483,3 +483,6 @@ section.bg-white { outline: 0 !important; }
 
 /* Grid without hairline borders between tiles */
 .noline, .noline > * { border: 0 !important; outline: 0 !important; }
+
+/* Logo lockup: trim line box to cap height so the divider gap is exact */
+span.leading-none > span { text-box: trim-both cap alphabetic; }

@@ -56,6 +56,19 @@
   if (document.getElementById('hist-rows')) {
     var sorted = list.filter(function (c) { return c.status === 'Approved'; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
     var run = 0;
+    var box = document.getElementById('hist-totals');
+    if (box) {
+      var today = new Date(), y = today.getFullYear(), m = today.getMonth();
+      var iso = function (d) { return d.toISOString().slice(0, 10); };
+      var monthStart = iso(new Date(y, m, 1)), qStart = iso(new Date(y, Math.floor(m / 3) * 3, 1));
+      var lionStart = iso(new Date(m >= 6 ? y : y - 1, 6, 1));
+      var sum = function (from) { return sorted.filter(function (c) { return c.date >= from; }).reduce(function (a, c) { return a + c.points; }, 0); };
+      var cards = [['This month', sum(monthStart), 'bg-lion-600 text-white', 'text-white/80', 'text-white'],
+        ['This quarter', sum(qStart), 'bg-gold text-ink', 'text-ink/75', 'text-ink'],
+        ['Lion year 2026-27', sum(lionStart), 'bg-purple text-white', 'text-white/80', 'text-white'],
+        ['Lifetime', sum('0000-00-00'), 'bg-coral text-white', 'text-white/80', 'text-white']];
+      box.innerHTML = cards.map(function (x) { return '<div class="' + x[2] + ' p-5"><p class="text-xs font-bold uppercase tracking-wider ' + x[3] + '">' + x[0] + '</p><p class="mt-2 text-3xl font-black ' + x[4] + '">' + x[1] + '</p></div>'; }).join('');
+    }
     document.getElementById('hist-rows').innerHTML = sorted.length ? sorted.map(function (c) {
       run += c.points;
       return '<tr class="border-b border-slate-200"><td class="py-4 pr-4">' + esc(c.date) + '</td><td class="py-4 pr-4 font-bold text-ink">' + esc(c.sub) + ' approved</td><td class="py-4 pr-4 text-slate-600">' + esc(c.id) + '</td><td class="py-4 pr-4 text-right font-black text-ink">+' + c.points + '</td><td class="py-4 text-right font-black text-purple">' + run + '</td></tr>';

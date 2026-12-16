@@ -486,3 +486,12 @@ section.bg-white { outline: 0 !important; }
 
 /* Logo lockup: trim line box to cap height so the divider gap is exact */
 span.leading-none > span { text-box: trim-both cap alphabetic; }
+
+/* Angled stat strip: cards meet edge to edge; outer ends stay square; text centred */
+.angle-strip > * { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+@media (min-width: 640px) {
+  .angle-strip > * { clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+  .angle-strip > :first-child { clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
+  .angle-strip > :last-child { clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%); }
+  .angle-strip > * + * { margin-left: -12px; }
+}

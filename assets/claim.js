@@ -37,16 +37,32 @@
     $('sum-status').textContent = state.step === 3 ? 'Ready to submit' : (ok ? 'In progress' : 'Draft');
     $('sum-status').style.color = ok ? '#FFC315' : '';
   }
+  function renderSteps(n) {
+    var TICK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+    document.querySelectorAll('.step-tab').forEach(function (t) {
+      var k = Number(t.getAttribute('data-step')), cur = k === n, done = k < n;
+      t.style.position = 'relative';
+      // done = deep button blue, active = light blue, upcoming = white
+      if (done) { t.style.background = '#00338D'; t.style.color = '#ffffff'; t.style.borderTopColor = '#FFC315'; }
+      else if (cur) { t.style.background = '#EAF0FA'; t.style.color = '#0D2240'; t.style.borderTopColor = '#00338D'; }
+      else { t.style.background = '#ffffff'; t.style.color = '#0D2240'; t.style.borderTopColor = '#CBD5E1'; }
+      var lab = t.querySelector('p');
+      lab.style.color = done ? '#FFC315' : (cur ? '#00338D' : '#64748B');
+      var title = t.querySelectorAll('p')[1]; if (title) title.style.color = done ? '#ffffff' : '#0D2240';
+      var tick = t.querySelector('.tick');
+      if (done) {
+        if (!tick) { tick = document.createElement('span'); tick.className = 'tick'; t.appendChild(tick); }
+        tick.style.cssText = 'position:absolute;right:-16px;bottom:-20px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);color:rgba(255,255,255,.35);display:grid;place-items:center;pointer-events:none';
+        tick.innerHTML = TICK.replace('width="16" height="16"','width="52" height="52"').replace('stroke-width="3"','stroke-width="3"');
+      } else if (tick) { tick.remove(); }
+    });
+  }
   function setStep(n) {
     state.step = n;
     document.querySelectorAll('.claim-panel[data-panel]').forEach(function (p) {
       p.classList.toggle('hidden', Number(p.getAttribute('data-panel')) !== n);
     });
-    document.querySelectorAll('.step-tab').forEach(function (t) {
-      var k = Number(t.getAttribute('data-step')), on = k <= n;
-      t.classList.toggle('border-lion-600', on); t.classList.toggle('border-slate-200', !on);
-      t.querySelector('p').className = 'text-xs font-extrabold uppercase tracking-wider ' + (on ? 'text-purple' : 'text-slate-500');
-    });
+    renderSteps(n);
     if (n === 3) renderReview();
     updateSummary(); save();
     window.scrollTo({ top: document.getElementById('claim-steps').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
@@ -138,6 +154,7 @@
     document.querySelectorAll('.claim-panel[data-panel]').forEach(function (p) { p.classList.add('hidden'); });
     $('claim-done').classList.remove('hidden');
     $('sum-status').textContent = 'Submitted: pending review';
+    renderSteps(4);
     try { localStorage.removeItem(KEY); } catch (e) {}
     window.scrollTo({ top: $('claim-done').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
   });

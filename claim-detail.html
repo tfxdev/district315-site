@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contest claim · Detail · District 315 A2</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=158" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw-config.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+<body class="bg-mist font-sans text-slate-700 antialiased">
+<header class="brand-gradient text-white">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="images/lions-logo.png" alt="District 315 A2 Bangladesh, Lions Clubs International" class="h-12 w-auto">
+      </a>
+      <div class="flex items-center gap-5 text-sm">
+        <span id="role-line" class="hidden text-white/80 sm:inline">Signed in as <span class="font-bold text-white">Club member</span></span>
+        <a href="login.html" class="border border-white/40 px-4 py-2 font-bold transition hover:bg-white/10">Sign out</a>
+      </div>
+    </div>
+  <nav class="border-t border-white/15"><div class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-5 lg:px-8"><a href="contest-claim.html" class="whitespace-nowrap px-3 py-2 text-sm font-semibold text-white/85 hover:text-gold">Contest claim</a><a href="my-claims.html" class="whitespace-nowrap px-3 py-2 text-sm font-semibold text-white/85 hover:text-gold">My claims</a><a href="points-summary.html" class="whitespace-nowrap px-3 py-2 text-sm font-semibold text-white/85 hover:text-gold">Points summary</a><a href="points-history.html" class="whitespace-nowrap px-3 py-2 text-sm font-semibold text-white/85 hover:text-gold">Points history</a><a href="claim-detail.html" class="whitespace-nowrap px-3 py-2 text-sm font-bold text-white hover:text-gold border-b-2 border-gold">Claim detail</a><a href="dashboard.html" class="whitespace-nowrap px-3 py-2 text-sm font-semibold text-white/85 hover:text-gold">Overview</a></div></nav></header>
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:px-8">
+<main class="space-y-6">
+<section id="detail" class="border-l-4 border-gold bg-white p-6 sm:p-8"></section>
+<section class="grid gap-8 bg-white p-6 sm:p-8 lg:grid-cols-3"><div class="lg:col-span-2"><p class="text-sm font-extrabold text-ink">Evidence photos</p><div id="detail-photos" class="mt-4 grid gap-4 sm:grid-cols-2"></div></div><aside class="bg-ink p-6 text-white" style="border-top:4px solid #FFC315"><p class="text-xs font-extrabold uppercase tracking-[.2em] text-gold">Reviewer notes</p><p id="detail-notes" class="mt-4 text-sm leading-relaxed text-white/85"></p><a href="my-claims.html" class="mt-6 inline-block border-2 border-white/60 px-5 py-2.5 text-sm font-bold text-white hover:bg-white hover:text-ink">Back to my claims</a></aside></section></main></div>
+<script src="assets/member-data.js?v=2"></script>
+<script src="assets/member.js?v=2"></script>
+<script src="assets/chat-widget.js?v=3" defer></script>
+<script src="assets/back-to-top.js?v=1" defer></script>
+<script>
+(function(){
+  var district = new URLSearchParams(location.search).get('view') === 'district';
+  var el = document.getElementById('role-line');
+  if (!el) return;
+  el.innerHTML = district ? '<span class="font-bold text-white">District dashboard</span>&nbsp;&middot;&nbsp;<span class="text-white/80">District admin</span>' : 'Signed in as <span class="font-bold text-white">Club member</span>';
+})();
+</script>
+</body>
+</html>

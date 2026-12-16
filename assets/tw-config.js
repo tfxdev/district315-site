@@ -1,6 +1,6 @@
 /* assets/tw-config.js — shared Tailwind theme (load AFTER the Tailwind Play CDN script)
    Colours follow the Lions International Brand Guidelines V4.0 (section 3.1 and 3.2):
-   primary Blue #00338D, Yellow #EBB700, Purple #7A2582; secondary navy #0D2240,
+   primary Blue #00338D, Yellow #FFC315, Purple #7A2582; secondary navy #0D2240,
    light blue #407CCA, coral #FF5B35, cool gray #B3B2B1. Token names are unchanged so markup still works. */
 tailwind.config = {
   theme: {
@@ -29,9 +29,9 @@ tailwind.config = {
           600: '#E04A2A'
         },
         gold: {                     // primary yellow (Pantone 7406)
-          DEFAULT: '#EBB700',
-          400: '#F0C836',
-          300: '#F7E08A'
+          DEFAULT: '#FFC315',
+          400: '#FFD54A',
+          300: '#FFE38A'
         },
         tile: '#E8E6F1',             // custom tint: 12% of a 50/50 Blue + Purple mix on white
         silver: '#B3B2B1',          // cool gray 5

@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=145" />
+  <link rel="stylesheet" href="assets/site.css?v=158" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/tw-config.js"></script>
+  <script src="assets/tw-config.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
@@ -22,7 +22,7 @@
         <img src="images/lions-logo.png" alt="District 315 A2 Bangladesh, Lions Clubs International" class="h-12 w-auto">
       </a>
       <div class="flex items-center gap-5 text-sm">
-        <span class="hidden text-white/80 sm:inline">Signed in as <span id="who" class="font-bold text-white">Club member</span></span>
+        <span id="role-line" class="hidden text-white/80 sm:inline">Signed in as <span class="font-bold text-white">Club member</span></span>
         <a href="login.html" class="border border-white/40 px-4 py-2 font-bold transition hover:bg-white/10">Sign out</a>
       </div>
     </div>
@@ -30,7 +30,7 @@
   <div class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[220px_1fr] lg:px-8">
     <aside class="h-fit bg-white lg:sticky lg:top-6">
       <p class="px-4 pt-4 text-xs font-bold uppercase tracking-wider text-slate-500">Member area</p>
-      <nav class="mt-2 pb-4"><a href="#overview" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Overview</a><a href="index.html#events" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Upcoming events</a><a href="#tasks" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Tasks</a><a href="#news" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Announcements</a><a href="#resources" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Resources</a><a href="#profile" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Profile</a></nav>
+      <nav class="mt-2 pb-4"><a href="contest-claim.html" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Contest claim</a><a href="my-claims.html" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">My claims</a><a href="points-summary.html" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Points summary</a><a href="points-history.html" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Points history</a><a href="#overview" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Overview</a><a href="index.html#events" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Upcoming events</a><a href="#tasks" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Tasks</a><a href="#news" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Announcements</a><a href="#resources" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Resources</a><a href="#profile" class="block px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-lion-50 hover:text-lion-600">Profile</a></nav>
     </aside>
 
     <main class="space-y-10">
@@ -113,5 +113,13 @@
   </script>
 <script src="assets/chat-widget.js?v=3" defer></script>
 <script src="assets/back-to-top.js?v=1" defer></script>
+<script>
+(function(){
+  var district = new URLSearchParams(location.search).get('view') === 'district';
+  var el = document.getElementById('role-line');
+  if (!el) return;
+  el.innerHTML = district ? '<span class="font-bold text-white">District dashboard</span>&nbsp;&middot;&nbsp;<span class="text-white/80">District admin</span>' : 'Signed in as <span class="font-bold text-white">Club member</span>';
+})();
+</script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 (function () {
   if (window.__lionTop) return; window.__lionTop = true;
   var st = document.createElement('style');
-  st.textContent = '#lt-btn{position:fixed;right:20px;bottom:20px;z-index:94;width:48px;height:48px;background:#0D2240;color:#FFCF06;border:2px solid #FFCF06;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}' +
+  st.textContent = '#lt-btn{position:fixed;right:20px;bottom:20px;z-index:94;width:48px;height:48px;background:#0D2240;color:#FFC315;border:2px solid #FFC315;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}' +
     '#lt-btn.show{opacity:1;visibility:visible;transform:none}' +
-    '#lt-btn:hover{background:#7A2582;border-color:#FFCF06}' +
+    '#lt-btn:hover{background:#7A2582;border-color:#FFC315}' +
     '#lt-btn svg{width:22px;height:22px}';
   document.head.appendChild(st);
   var b = document.createElement('button');
